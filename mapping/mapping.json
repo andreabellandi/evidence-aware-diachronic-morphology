@@ -1,0 +1,987 @@
+{
+  "status": "draft standards-first migration",
+  "sourceCommit": "9fde44069795cf66ccd3831152b7de23ebe53d74",
+  "publicTripleCount": 10690,
+  "namespaceProvisional": true,
+  "namespaces": {
+    "eam": "https://andreabellandi.github.io/evidence-aware-diachronic-morphology/vocab/eam.ttl#",
+    "id": "https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/mapped-v30/",
+    "code": "https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/",
+    "pilot": "https://example.org/ontolex-morph-pilot#",
+    "e": "https://example.org/ontolex-morph-pilot/v25/",
+    "a": "https://example.org/ontolex-morph-pilot/v26/",
+    "v": "https://example.org/ontolex-morph-pilot/v27/",
+    "n": "https://example.org/ontolex-morph-pilot/v29/",
+    "h": "https://example.org/ontolex-morph-pilot/v30/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dct": "http://purl.org/dc/terms/",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "oa": "http://www.w3.org/ns/oa#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "time": "http://www.w3.org/2006/time#",
+    "ontolex": "http://www.w3.org/ns/lemon/ontolex#",
+    "morph": "http://www.w3.org/ns/lemon/morph#",
+    "frac": "http://www.w3.org/ns/lemon/frac#",
+    "ety": "http://lari-datasets.ilc.cnr.it/lemonEty#",
+    "vartrans": "http://www.w3.org/ns/lemon/vartrans#"
+  },
+  "classes": [
+    {
+      "old": "e:Candidate",
+      "kind": "Candidate",
+      "types": [
+        "prov:Entity"
+      ],
+      "note": "Formal candidate record; no lexical entry is inferred."
+    },
+    {
+      "old": "e:Document",
+      "kind": "CorpusMember",
+      "types": [
+        "dct:Text",
+        "prov:Entity",
+        "spdx:File"
+      ],
+      "note": "Processed corpus member; distinct from work, edition and date of wording."
+    },
+    {
+      "old": "e:SurfaceMatch",
+      "kind": "PhysicalSurfaceMatch",
+      "types": [
+        "oa:SpecificResource",
+        "prov:Entity"
+      ],
+      "note": "Physical stand-off anchor; separate FrAC observation of the exact string."
+    },
+    {
+      "old": "a:ConcordanceAlignment",
+      "kind": "ConcordanceAlignment",
+      "types": [
+        "prov:Entity"
+      ],
+      "note": "Record of the alignment result, not the alignment activity or a unique identity."
+    },
+    {
+      "old": "v:ObservedTargetAudit",
+      "kind": "ObservedTargetAudit",
+      "types": [
+        "prov:Entity"
+      ],
+      "note": "Audit result; the tested rule is not a historical word-formation relation."
+    },
+    {
+      "old": "v:SourceReport",
+      "kind": "SourceReport",
+      "types": [
+        "prov:Entity"
+      ],
+      "note": "Record of a source statement; a lemonEty hypothesis is represented separately when warranted."
+    },
+    {
+      "old": "n:DocumentaryAssessment",
+      "kind": "DocumentaryLayerAssessment",
+      "types": [
+        "prov:Entity"
+      ],
+      "note": "Assessment concerning the admissibility of a specific witness for a period."
+    },
+    {
+      "old": "h:ReviewDecision",
+      "kind": "ReviewDecision",
+      "types": [
+        "prov:Entity"
+      ],
+      "note": "Review result record; distinct from the reviewing activity and any belief in truth."
+    }
+  ],
+  "properties": [
+    {
+      "old": "e:family",
+      "path": "eam:familyBase",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Selected verbal base (OntoLex entry), not a genealogical assertion."
+    },
+    {
+      "old": "e:formallyGenerated",
+      "path": "eam:formallyGenerated",
+      "kind": "boolean",
+      "handler": "direct",
+      "note": "Generated under the tested patterns; false is a control."
+    },
+    {
+      "old": "e:lemma",
+      "path": "rdf:value",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Exact candidate string, not an accepted lexical entry."
+    },
+    {
+      "old": "e:textId",
+      "path": "dct:identifier",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Corpus member identifier."
+    },
+    {
+      "old": "e:memberHash",
+      "path": "spdx:checksum/spdx:checksumValue",
+      "kind": "hex",
+      "handler": "checksum",
+      "note": "SHA-256 of exact processed member."
+    },
+    {
+      "old": "e:period",
+      "path": "eam:cataloguePeriod/skos:notation",
+      "kind": "string",
+      "handler": "period",
+      "note": "Catalogue period label, not lexical chronology."
+    },
+    {
+      "old": "e:candidate",
+      "path": "eam:matchedCandidate",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Computational match to a candidate, not an attested sense."
+    },
+    {
+      "old": "e:document",
+      "path": "oa:hasSource",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Source of the selected textual resource."
+    },
+    {
+      "old": "e:offset",
+      "path": "eam:sourceOffset",
+      "kind": "integer",
+      "handler": "direct",
+      "note": "Raw coordinate in processed text; OA normalized code-point coordinates not verified."
+    },
+    {
+      "old": "e:surface",
+      "path": "rdf:value",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Verbatim recorded surface string; also quotedText of separate FrAC attestation."
+    },
+    {
+      "old": "e:contextHash",
+      "path": "eam:contextDigest/spdx:checksumValue",
+      "kind": "hex",
+      "handler": "checksum",
+      "note": "Hash of context representation, not whole document."
+    },
+    {
+      "old": "e:excludedPeriodV",
+      "path": "eam:exclusionAssessment/rdf:value",
+      "kind": "boolean",
+      "handler": "exclusion",
+      "note": "Explicit period-V exclusion flag; false is not authentication."
+    },
+    {
+      "old": "e:temporalStatus",
+      "path": "eam:temporalStatus/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Temporal status of documentary evidence."
+    },
+    {
+      "old": "e:article",
+      "path": "dct:isPartOf/dct:identifier",
+      "kind": "string",
+      "handler": "article",
+      "note": "Identifier on structural article resource."
+    },
+    {
+      "old": "e:marker",
+      "path": "eam:wordingAnchor/dct:identifier",
+      "kind": "string",
+      "handler": "marker",
+      "note": "Recorded archival wording marker; no invented quotation."
+    },
+    {
+      "old": "e:version",
+      "path": "eam:documentVersionStatus/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Recorded version qualification, not lexical validity."
+    },
+    {
+      "old": "a:candidate",
+      "path": "dct:subject",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Candidate about which the alignment record was produced."
+    },
+    {
+      "old": "a:archivedExclusion",
+      "path": "eam:archivedExclusion",
+      "kind": "boolean",
+      "handler": "direct",
+      "note": "Pre-realignment exclusion flag."
+    },
+    {
+      "old": "a:file",
+      "path": "prov:wasDerivedFrom/dct:isPartOf/dct:identifier",
+      "kind": "string",
+      "handler": "export",
+      "note": "Export file identifier; separate row and file entities."
+    },
+    {
+      "old": "a:row",
+      "path": "prov:wasDerivedFrom/eam:rowNumber",
+      "kind": "integer",
+      "handler": "export",
+      "note": "Original export row number."
+    },
+    {
+      "old": "a:exportSha256",
+      "path": "prov:wasDerivedFrom/dct:isPartOf/spdx:checksum/spdx:checksumValue",
+      "kind": "hex",
+      "handler": "export",
+      "note": "SHA-256 of exact export file."
+    },
+    {
+      "old": "a:fieldsSha256",
+      "path": "prov:wasDerivedFrom/eam:fieldDigest/spdx:checksumValue",
+      "kind": "hex",
+      "handler": "export",
+      "note": "Hash of normalized export fields, not raw row bytes."
+    },
+    {
+      "old": "a:possibleSurfaceMatch",
+      "path": "eam:possibleSurfaceMatch",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Member of retained set of alternative positions, not resolved identity."
+    },
+    {
+      "old": "a:uniqueBilateralMatch",
+      "path": "eam:uniqueBilateralMatch",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Recorded unique strong bilateral match."
+    },
+    {
+      "old": "a:status",
+      "path": "eam:alignmentStatus/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Controlled alignment outcome."
+    },
+    {
+      "old": "a:strongBilateral",
+      "path": "eam:strongBilateral",
+      "kind": "boolean",
+      "handler": "direct",
+      "note": "Explicit context-threshold result."
+    },
+    {
+      "old": "a:verdict",
+      "path": "eam:admissibilityVerdict/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Documentary verdict or abstention, distinct from alignment outcome."
+    },
+    {
+      "old": "v:candidate",
+      "path": "dct:subject",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Candidate audited."
+    },
+    {
+      "old": "v:baseLemma",
+      "path": "dct:subject/eam:familyBase/ontolex:canonicalForm/ontolex:writtenRep",
+      "kind": "string",
+      "handler": "base",
+      "note": "Canonical written representation of recorded verbal base; checked across family."
+    },
+    {
+      "old": "v:targetLemma",
+      "path": "dct:subject/rdf:value",
+      "kind": "string",
+      "handler": "derived",
+      "note": "Same value already on candidate; check consistency, no duplication."
+    },
+    {
+      "old": "v:exportRows",
+      "path": "eam:exportRowCount",
+      "kind": "integer",
+      "handler": "direct",
+      "note": "Number of exported rows, not deduplicated linguistic attestations."
+    },
+    {
+      "old": "v:formalRuleMatch",
+      "path": "eam:formalRuleMatch",
+      "kind": "boolean",
+      "handler": "direct",
+      "note": "Explicit formal-rule test outcome on audited target."
+    },
+    {
+      "old": "v:matchesRule",
+      "path": "eam:matchedRule",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Morph derivation rule matching formally; not historical derivation."
+    },
+    {
+      "old": "v:hasReport",
+      "path": "prov:wasDerivedFrom",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Audit record based on source reports."
+    },
+    {
+      "old": "v:isHistoricalGold",
+      "path": "eam:historicalGold",
+      "kind": "boolean",
+      "handler": "direct",
+      "note": "Independent historical gold-standard status, not truth."
+    },
+    {
+      "old": "v:originReportProfile",
+      "path": "eam:originReportProfile/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Aggregated class of reported origins."
+    },
+    {
+      "old": "v:sourceCoverage",
+      "path": "eam:sourceCoverage/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Coverage of source audit."
+    },
+    {
+      "old": "dct:source",
+      "path": "dct:source",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Original source IRI."
+    },
+    {
+      "old": "v:sourceName",
+      "path": "dct:source/dct:isPartOf/dct:title",
+      "kind": "string",
+      "handler": "sourceName",
+      "note": "Dictionary title on source collection, not report title."
+    },
+    {
+      "old": "v:role",
+      "path": "eam:reportRole/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Role of a source statement; comparison is not direct origin."
+    },
+    {
+      "old": "v:scope",
+      "path": "eam:reportedScope",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Verbatim source-specific scope; no invented sense identity."
+    },
+    {
+      "old": "v:originClass",
+      "path": "eam:reportedOrigin/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Class of explicit origin report, not truth."
+    },
+    {
+      "old": "v:relatedLexeme",
+      "path": "eam:reportedExpression/rdf:value",
+      "kind": "string",
+      "handler": "expression",
+      "note": "Reported lexical expression; etymon only for explicit origin."
+    },
+    {
+      "old": "v:language",
+      "path": "eam:reportedExpression/dc:language",
+      "kind": "string",
+      "handler": "expression",
+      "note": "Verbatim language label of reported expression (including historical varieties)."
+    },
+    {
+      "old": "v:reportedDating",
+      "path": "eam:reportedDating",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Verbatim source dating expression; no invented lexical beginning."
+    },
+    {
+      "old": "v:locator",
+      "path": "eam:sourceLocator",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Recorded source locator/access description, not verified character selector."
+    },
+    {
+      "old": "v:verification",
+      "path": "eam:verificationStatus/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Recorded verification/access method, not human verification."
+    },
+    {
+      "old": "v:auditStage",
+      "path": "eam:reviewStage/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Recorded stage identifier, no invented exact timestamp."
+    },
+    {
+      "old": "n:alignment",
+      "path": "dct:references",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Alignment referred to by assessment."
+    },
+    {
+      "old": "n:surfaceMatch",
+      "path": "dct:subject",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Physical witness assessed."
+    },
+    {
+      "old": "n:period",
+      "path": "eam:assessedPeriod/skos:notation",
+      "kind": "string",
+      "handler": "period",
+      "note": "Period against which witness is assessed."
+    },
+    {
+      "old": "n:periodStart",
+      "path": "eam:assessedPeriod/time:hasBeginning/time:inXSDgYear",
+      "kind": "year",
+      "handler": "periodBound",
+      "note": "First recorded year; no invented day."
+    },
+    {
+      "old": "n:periodEnd",
+      "path": "eam:assessedPeriod/time:hasEnd/time:inXSDgYear",
+      "kind": "year",
+      "handler": "periodBound",
+      "note": "Last recorded year; no invented day."
+    },
+    {
+      "old": "n:documentaryLayer",
+      "path": "eam:documentaryLayer/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Recorded documentary layer."
+    },
+    {
+      "old": "n:verdict",
+      "path": "eam:admissibilityVerdict/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Period-specific documentary verdict."
+    },
+    {
+      "old": "n:bracketStart",
+      "path": "eam:bracketStart",
+      "kind": "integer",
+      "handler": "direct",
+      "note": "Raw opening bracket coordinate."
+    },
+    {
+      "old": "n:bracketEnd",
+      "path": "eam:bracketEnd",
+      "kind": "integer",
+      "handler": "direct",
+      "note": "Raw closing bracket coordinate; endpoint convention not assumed."
+    },
+    {
+      "old": "h:acceptedStatus",
+      "path": "eam:reviewOutcome/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Accepted confirmation or correction in dataset register, not etymology acceptance."
+    },
+    {
+      "old": "h:humanSourceVerification",
+      "path": "eam:humanSourceVerification/skos:notation",
+      "kind": "string",
+      "handler": "code",
+      "note": "Item-level human source verification status; NOT_ATTESTED is not a denial that any occurred."
+    },
+    {
+      "old": "h:recordKey",
+      "path": "eam:reviewedRecordKey",
+      "kind": "string",
+      "handler": "direct",
+      "note": "Original key of reviewed record, not identifier of decision."
+    },
+    {
+      "old": "h:reviewDate",
+      "path": "dct:date",
+      "kind": "date",
+      "handler": "direct",
+      "note": "Recorded review calendar date, not fabricated PROV dateTime."
+    },
+    {
+      "old": "h:reviewMethod",
+      "path": "prov:wasGeneratedBy/dct:description",
+      "kind": "string",
+      "handler": "reviewMethod",
+      "note": "Method label on review-record production activity."
+    },
+    {
+      "old": "h:reviewedRecord",
+      "path": "dct:subject",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Explicit reviewed entity IRI, only when recorded."
+    },
+    {
+      "old": "h:derivedFromReview",
+      "path": "prov:wasDerivedFrom",
+      "kind": "object",
+      "handler": "direct",
+      "note": "Derived source report provenance linked to accepted review."
+    }
+  ],
+  "historicalShapeTerms": [
+    {
+      "old": "a:SourceReading",
+      "target": "prov:Entity; CRMinf I16/J22/J23 when act and meaning content documented",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "a:role",
+      "target": "eam:reportRole / skos:notation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "a:scope",
+      "target": "eam:reportedScope",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "a:isHistoricalGold",
+      "target": "eam:historicalGold",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "h:evidenceAndLimits",
+      "target": "dct:description on separately identified review evidence record",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "h:reviewNote",
+      "target": "skos:editorialNote or dct:description on separate review note resource",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:ConstitutionalArticleOrDisposition",
+      "target": "oa:SpecificResource; dct:isPartOf; dct:identifier",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:CorpusSourceWorkV12",
+      "target": "dct:Text; prov:Entity",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:DatedCorpusObservationAudit",
+      "target": "prov:Entity; dct:type typed record; distinct assessment",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:DigitizedSourceTextV12",
+      "target": "dct:Text; prov:Entity; spdx:File; spdx:checksum",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:DocumentedSourceEditionV12",
+      "target": "dct:Text; prov:Entity; dct:issued",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:GeneratedCandidate",
+      "target": "prov:Entity; prov:wasGeneratedBy/prov:Activity; dct:type candidate concept",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:HistoricalClaim",
+      "target": "CRMinf I4 Proposition Set or LexInt InterpretiveClaim when actual propositions are available",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:PeriodCountRecord",
+      "target": "prov:Entity; qb:Observation if dataset/dimensions explicit; rdf:value",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:SourceContrastAssessment",
+      "target": "prov:Entity; distinct typed comparison outcome",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:SourceKWICReviewV12",
+      "target": "prov:Entity; prov:wasGeneratedBy/prov:Activity",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:SourceReportedAtomicRelation",
+      "target": "rdf:Statement; dct:source; prov:Entity; lemonEty or vartrans only for supported content",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:SourceTextAmendmentVersion",
+      "target": "prov:Entity; prov:wasRevisionOf; dct:Text or oa:SpecificResource",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:SourceTextVersionBlock",
+      "target": "oa:SpecificResource; oa:hasSource; dct:isPartOf",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:VersionQualifiedCorpusOccurrence",
+      "target": "oa:SpecificResource; separate frac:LexicalAttestation and period assessment",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:alignmentStatus",
+      "target": "eam:alignmentStatus/skos:notation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:amendmentLawYear",
+      "target": "dct:issued or OWL-Time year on amendment law",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:articleKind",
+      "target": "dct:type / SKOS concept",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:articleOrDispositionId",
+      "target": "dct:identifier on structural resource",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:attestsLemma",
+      "target": "frac:attestation inverse on confirmed observable; eam:matchedCandidate for computational match",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:auditStatus",
+      "target": "eam:verificationStatus or eam:temporalStatus / skos:notation according to actual audit kind",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:baseLexeme",
+      "target": "eam:familyBase; ontolex:canonicalForm/ontolex:writtenRep",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:belongsToArticle",
+      "target": "dct:isPartOf",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:claimScope",
+      "target": "eam:reportedScope",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:comparisonOutcome",
+      "target": "SKOS outcome concept on comparison record",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:confirmedPostPeriodExclusions",
+      "target": "qb measure or rdf:value on scoped exclusion count record",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:currentQueryCount",
+      "target": "qb measure or rdf:value on typed count record",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:dateInterpretationStatus",
+      "target": "eam:temporalStatus/skos:notation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:directSourceEvidenceForItalianEdition",
+      "target": "dct:source and prov:wasDerivedFrom for evidence resource; otherwise typed evidence status",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:documentVersionCertainty",
+      "target": "eam:documentVersionStatus or CRMinf belief assessment when documented",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:editionYear",
+      "target": "dct:issued with year precision on edition or time:inXSDgYear",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:financialYearApplicabilityFrom",
+      "target": "time:hasBeginning/time:inXSDgYear on applicability interval",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:forLemma",
+      "target": "dct:subject candidate/entry according to actual identity",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:generatedBy",
+      "target": "prov:wasGeneratedBy/prov:used morph:DerivationRule",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:hasDigitizedText",
+      "target": "inverse prov:wasDerivedFrom when actual derivation supported",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:hasDocumentedEdition",
+      "target": "dct:hasVersion or inverse prov:specializationOf when edition relationship supported",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:hasResolvedArticle",
+      "target": "dct:isPartOf on resolved anchor",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:hasResolvedVersionBlock",
+      "target": "dct:isPartOf on resolved anchor; oa:SpecificResource",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:hasVersionBlock",
+      "target": "dct:hasPart",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:historicalTokenChronologyVerified",
+      "target": "separate coded chronology-verification assessment; preserve Boolean",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:historicalWitnessVerified",
+      "target": "eam:verificationStatus or separate witness assessment; preserve Boolean",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:inSourceWork",
+      "target": "frac:observedIn on observation or oa:hasSource on anchor",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:includedInPeriod5Query",
+      "target": "eam:exclusionAssessment with period V and explicit inclusion/exclusion decision",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:isHistoricalGold",
+      "target": "eam:historicalGold",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:kwicSha256",
+      "target": "eam:fieldDigest/spdx:checksumValue or checksum of exact KWIC representation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:metadataDateLabel",
+      "target": "dct:description on metadata record or eam:reportedDating",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:originalExportFile",
+      "target": "prov:wasDerivedFrom/dct:isPartOf/dct:identifier",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:originalExportRowNumber",
+      "target": "prov:wasDerivedFrom/eam:rowNumber",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:originalPeriodCode",
+      "target": "eam:cataloguePeriod/skos:notation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:originalTextId",
+      "target": "dct:identifier on source member; oa:hasSource or frac:observedIn path",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:originalWorkDateOnCard",
+      "target": "dct:description on metadata record or eam:reportedDating",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:outputString",
+      "target": "rdf:value on generated candidate",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:periodCode",
+      "target": "eam:assessedPeriod/skos:notation or eam:cataloguePeriod/skos:notation according to scope",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:periodEndYear",
+      "target": "time:hasEnd/time:inXSDgYear on period resource",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:periodStartYear",
+      "target": "time:hasBeginning/time:inXSDgYear on period resource",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:qualifiesAuditRecord",
+      "target": "dct:subject or dct:references; prov:wasDerivedFrom only with evidenced derivation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:rawExportCount",
+      "target": "rdf:value on typed count record or qb measure",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:referentTextVersion",
+      "target": "oa:hasSource for identified representation; dct:hasVersion/prov:wasRevisionOf if justified",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:relationRole",
+      "target": "eam:reportRole/skos:notation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:relationType",
+      "target": "vartrans:category or eam:reportRole/skos:notation by claim kind",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceArchiveSha256",
+      "target": "spdx:checksum/spdx:checksumValue on archive",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceContextMatch",
+      "target": "eam:alignmentStatus or eam:strongBilateral according to actual value",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceEndChar",
+      "target": "raw end offset; oa:end only after coordinate audit",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceMetadataCard",
+      "target": "dct:source or dct:references to catalogue card",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceStartChar",
+      "target": "eam:sourceOffset or raw start offset; oa:start only after coordinate audit",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceStartLine",
+      "target": "raw line coordinate on source-specific selector",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceTextId",
+      "target": "dct:identifier on processed source; oa:hasSource path for fragment",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceTextSha256",
+      "target": "spdx:checksum/spdx:checksumValue on processed text",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:sourceVersionBlockId",
+      "target": "dct:identifier of version block",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:temporalQueryMode",
+      "target": "SKOS code attached to query/assessment record",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:triggeredMarker",
+      "target": "eam:wordingAnchor/dct:identifier",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:validationStatus",
+      "target": "eam:verificationStatus/skos:notation or sh:ValidationResult for actual SHACL outcome",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:versionBlockStatus",
+      "target": "eam:documentVersionStatus/skos:notation",
+      "status": "provisional; actual restricted graph not inspected"
+    },
+    {
+      "old": "pilot:versionLabelVerbatim",
+      "target": "rdfs:label or dct:description on version block",
+      "status": "provisional; actual restricted graph not inspected"
+    }
+  ],
+  "shapeIdentifiers": [
+    "pilot:AuditRecordShapeV8",
+    "pilot:CandidateShape",
+    "pilot:ConstitutionalArticleShapeV11",
+    "pilot:ConstitutionalVersionBlockShapeV11",
+    "pilot:CrossTextDigitizedShapeV12",
+    "pilot:CrossTextEditionShapeV12",
+    "pilot:CrossTextKWICShapeV12",
+    "pilot:CrossTextSourceShapeV12",
+    "pilot:DerivationRuleShape",
+    "pilot:HistoricalClaimShape",
+    "pilot:No2014BlockInsidePeriod5ShapeV11",
+    "pilot:NoPostPeriodInclusionShapeV8",
+    "pilot:PeriodCountRecordShapeV8",
+    "pilot:PostPeriodProvenanceShapeV8",
+    "pilot:PostPeriodWitnessMustNotBeCountedV11",
+    "pilot:RegexReplacementShape",
+    "pilot:SourceAttributionShapeV15",
+    "pilot:SourceComparisonShapeV15",
+    "pilot:VersionQualifiedKWICShapeV11",
+    "v:AlignmentShape",
+    "v:AuditShape",
+    "v:CandidateShape",
+    "v:DocumentShape",
+    "v:ReadingShape",
+    "v:ReportShape",
+    "v:SurfaceShape",
+    "n:AssessmentShape",
+    "n:ScopedReportShape",
+    "h:ReviewDecisionShape",
+    "h:DerivedReportShape"
+  ],
+  "notes": [
+    "No equivalence axioms. Class discriminators are dct:type SKOS concepts, not invented OWL classes.",
+    "Instance identifiers from the frozen source are retained for audit identity; old namespaces are not used as predicates or classes in the mapped graph.",
+    "lemonDia is the designated model for independently evidenced temporal extents of senses; no p-sense is fabricated from document dates.",
+    "Restricted graph not available; shape-only mapping is provisional."
+  ]
+}

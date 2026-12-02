@@ -1,0 +1,80 @@
+Legacy term	Proposed representation	Status
+a:SourceReading	prov:Entity; CRMinf I16/J22/J23 when act and meaning content documented	provisional; actual restricted graph not inspected
+a:role	eam:reportRole / skos:notation	provisional; actual restricted graph not inspected
+a:scope	eam:reportedScope	provisional; actual restricted graph not inspected
+a:isHistoricalGold	eam:historicalGold	provisional; actual restricted graph not inspected
+h:evidenceAndLimits	dct:description on separately identified review evidence record	provisional; actual restricted graph not inspected
+h:reviewNote	skos:editorialNote or dct:description on separate review note resource	provisional; actual restricted graph not inspected
+pilot:ConstitutionalArticleOrDisposition	oa:SpecificResource; dct:isPartOf; dct:identifier	provisional; actual restricted graph not inspected
+pilot:CorpusSourceWorkV12	dct:Text; prov:Entity	provisional; actual restricted graph not inspected
+pilot:DatedCorpusObservationAudit	prov:Entity; dct:type typed record; distinct assessment	provisional; actual restricted graph not inspected
+pilot:DigitizedSourceTextV12	dct:Text; prov:Entity; spdx:File; spdx:checksum	provisional; actual restricted graph not inspected
+pilot:DocumentedSourceEditionV12	dct:Text; prov:Entity; dct:issued	provisional; actual restricted graph not inspected
+pilot:GeneratedCandidate	prov:Entity; prov:wasGeneratedBy/prov:Activity; dct:type candidate concept	provisional; actual restricted graph not inspected
+pilot:HistoricalClaim	CRMinf I4 Proposition Set or LexInt InterpretiveClaim when actual propositions are available	provisional; actual restricted graph not inspected
+pilot:PeriodCountRecord	prov:Entity; qb:Observation if dataset/dimensions explicit; rdf:value	provisional; actual restricted graph not inspected
+pilot:SourceContrastAssessment	prov:Entity; distinct typed comparison outcome	provisional; actual restricted graph not inspected
+pilot:SourceKWICReviewV12	prov:Entity; prov:wasGeneratedBy/prov:Activity	provisional; actual restricted graph not inspected
+pilot:SourceReportedAtomicRelation	rdf:Statement; dct:source; prov:Entity; lemonEty or vartrans only for supported content	provisional; actual restricted graph not inspected
+pilot:SourceTextAmendmentVersion	prov:Entity; prov:wasRevisionOf; dct:Text or oa:SpecificResource	provisional; actual restricted graph not inspected
+pilot:SourceTextVersionBlock	oa:SpecificResource; oa:hasSource; dct:isPartOf	provisional; actual restricted graph not inspected
+pilot:VersionQualifiedCorpusOccurrence	oa:SpecificResource; separate frac:LexicalAttestation and period assessment	provisional; actual restricted graph not inspected
+pilot:alignmentStatus	eam:alignmentStatus/skos:notation	provisional; actual restricted graph not inspected
+pilot:amendmentLawYear	dct:issued or OWL-Time year on amendment law	provisional; actual restricted graph not inspected
+pilot:articleKind	dct:type / SKOS concept	provisional; actual restricted graph not inspected
+pilot:articleOrDispositionId	dct:identifier on structural resource	provisional; actual restricted graph not inspected
+pilot:attestsLemma	frac:attestation inverse on confirmed observable; eam:matchedCandidate for computational match	provisional; actual restricted graph not inspected
+pilot:auditStatus	eam:verificationStatus or eam:temporalStatus / skos:notation according to actual audit kind	provisional; actual restricted graph not inspected
+pilot:baseLexeme	eam:familyBase; ontolex:canonicalForm/ontolex:writtenRep	provisional; actual restricted graph not inspected
+pilot:belongsToArticle	dct:isPartOf	provisional; actual restricted graph not inspected
+pilot:claimScope	eam:reportedScope	provisional; actual restricted graph not inspected
+pilot:comparisonOutcome	SKOS outcome concept on comparison record	provisional; actual restricted graph not inspected
+pilot:confirmedPostPeriodExclusions	qb measure or rdf:value on scoped exclusion count record	provisional; actual restricted graph not inspected
+pilot:currentQueryCount	qb measure or rdf:value on typed count record	provisional; actual restricted graph not inspected
+pilot:dateInterpretationStatus	eam:temporalStatus/skos:notation	provisional; actual restricted graph not inspected
+pilot:directSourceEvidenceForItalianEdition	dct:source and prov:wasDerivedFrom for evidence resource; otherwise typed evidence status	provisional; actual restricted graph not inspected
+pilot:documentVersionCertainty	eam:documentVersionStatus or CRMinf belief assessment when documented	provisional; actual restricted graph not inspected
+pilot:editionYear	dct:issued with year precision on edition or time:inXSDgYear	provisional; actual restricted graph not inspected
+pilot:financialYearApplicabilityFrom	time:hasBeginning/time:inXSDgYear on applicability interval	provisional; actual restricted graph not inspected
+pilot:forLemma	dct:subject candidate/entry according to actual identity	provisional; actual restricted graph not inspected
+pilot:generatedBy	prov:wasGeneratedBy/prov:used morph:DerivationRule	provisional; actual restricted graph not inspected
+pilot:hasDigitizedText	inverse prov:wasDerivedFrom when actual derivation supported	provisional; actual restricted graph not inspected
+pilot:hasDocumentedEdition	dct:hasVersion or inverse prov:specializationOf when edition relationship supported	provisional; actual restricted graph not inspected
+pilot:hasResolvedArticle	dct:isPartOf on resolved anchor	provisional; actual restricted graph not inspected
+pilot:hasResolvedVersionBlock	dct:isPartOf on resolved anchor; oa:SpecificResource	provisional; actual restricted graph not inspected
+pilot:hasVersionBlock	dct:hasPart	provisional; actual restricted graph not inspected
+pilot:historicalTokenChronologyVerified	separate coded chronology-verification assessment; preserve Boolean	provisional; actual restricted graph not inspected
+pilot:historicalWitnessVerified	eam:verificationStatus or separate witness assessment; preserve Boolean	provisional; actual restricted graph not inspected
+pilot:inSourceWork	frac:observedIn on observation or oa:hasSource on anchor	provisional; actual restricted graph not inspected
+pilot:includedInPeriod5Query	eam:exclusionAssessment with period V and explicit inclusion/exclusion decision	provisional; actual restricted graph not inspected
+pilot:isHistoricalGold	eam:historicalGold	provisional; actual restricted graph not inspected
+pilot:kwicSha256	eam:fieldDigest/spdx:checksumValue or checksum of exact KWIC representation	provisional; actual restricted graph not inspected
+pilot:metadataDateLabel	dct:description on metadata record or eam:reportedDating	provisional; actual restricted graph not inspected
+pilot:originalExportFile	prov:wasDerivedFrom/dct:isPartOf/dct:identifier	provisional; actual restricted graph not inspected
+pilot:originalExportRowNumber	prov:wasDerivedFrom/eam:rowNumber	provisional; actual restricted graph not inspected
+pilot:originalPeriodCode	eam:cataloguePeriod/skos:notation	provisional; actual restricted graph not inspected
+pilot:originalTextId	dct:identifier on source member; oa:hasSource or frac:observedIn path	provisional; actual restricted graph not inspected
+pilot:originalWorkDateOnCard	dct:description on metadata record or eam:reportedDating	provisional; actual restricted graph not inspected
+pilot:outputString	rdf:value on generated candidate	provisional; actual restricted graph not inspected
+pilot:periodCode	eam:assessedPeriod/skos:notation or eam:cataloguePeriod/skos:notation according to scope	provisional; actual restricted graph not inspected
+pilot:periodEndYear	time:hasEnd/time:inXSDgYear on period resource	provisional; actual restricted graph not inspected
+pilot:periodStartYear	time:hasBeginning/time:inXSDgYear on period resource	provisional; actual restricted graph not inspected
+pilot:qualifiesAuditRecord	dct:subject or dct:references; prov:wasDerivedFrom only with evidenced derivation	provisional; actual restricted graph not inspected
+pilot:rawExportCount	rdf:value on typed count record or qb measure	provisional; actual restricted graph not inspected
+pilot:referentTextVersion	oa:hasSource for identified representation; dct:hasVersion/prov:wasRevisionOf if justified	provisional; actual restricted graph not inspected
+pilot:relationRole	eam:reportRole/skos:notation	provisional; actual restricted graph not inspected
+pilot:relationType	vartrans:category or eam:reportRole/skos:notation by claim kind	provisional; actual restricted graph not inspected
+pilot:sourceArchiveSha256	spdx:checksum/spdx:checksumValue on archive	provisional; actual restricted graph not inspected
+pilot:sourceContextMatch	eam:alignmentStatus or eam:strongBilateral according to actual value	provisional; actual restricted graph not inspected
+pilot:sourceEndChar	raw end offset; oa:end only after coordinate audit	provisional; actual restricted graph not inspected
+pilot:sourceMetadataCard	dct:source or dct:references to catalogue card	provisional; actual restricted graph not inspected
+pilot:sourceStartChar	eam:sourceOffset or raw start offset; oa:start only after coordinate audit	provisional; actual restricted graph not inspected
+pilot:sourceStartLine	raw line coordinate on source-specific selector	provisional; actual restricted graph not inspected
+pilot:sourceTextId	dct:identifier on processed source; oa:hasSource path for fragment	provisional; actual restricted graph not inspected
+pilot:sourceTextSha256	spdx:checksum/spdx:checksumValue on processed text	provisional; actual restricted graph not inspected
+pilot:sourceVersionBlockId	dct:identifier of version block	provisional; actual restricted graph not inspected
+pilot:temporalQueryMode	SKOS code attached to query/assessment record	provisional; actual restricted graph not inspected
+pilot:triggeredMarker	eam:wordingAnchor/dct:identifier	provisional; actual restricted graph not inspected
+pilot:validationStatus	eam:verificationStatus/skos:notation or sh:ValidationResult for actual SHACL outcome	provisional; actual restricted graph not inspected
+pilot:versionBlockStatus	eam:documentVersionStatus/skos:notation	provisional; actual restricted graph not inspected
+pilot:versionLabelVerbatim	rdfs:label or dct:description on version block	provisional; actual restricted graph not inspected
