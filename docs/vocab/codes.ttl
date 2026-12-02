@@ -1,0 +1,477 @@
+@prefix id: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/mapped-v30/> .
+@prefix code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/> .
+@prefix e: <https://example.org/ontolex-morph-pilot/v25/> .
+@prefix a: <https://example.org/ontolex-morph-pilot/v26/> .
+@prefix v: <https://example.org/ontolex-morph-pilot/v27/> .
+@prefix n: <https://example.org/ontolex-morph-pilot/v29/> .
+@prefix h: <https://example.org/ontolex-morph-pilot/v30/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ety: <http://lari-datasets.ilc.cnr.it/lemonEty#> .
+@prefix pilot: <https://example.org/ontolex-morph-pilot#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix frac: <http://www.w3.org/ns/lemon/frac#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+
+code:assessment\/ArchivedExclusion a skos:Concept ;
+    skos:definition "Pre-realignment exclusion flag." ;
+    skos:prefLabel "Archived Exclusion" .
+
+code:assessment\/FormallyGenerated a skos:Concept ;
+    skos:definition "Generated under the tested patterns; false is a control." ;
+    skos:prefLabel "Formally Generated" .
+
+code:assessment\/FormalRuleMatch a skos:Concept ;
+    skos:definition "Explicit formal-rule test outcome on audited target." ;
+    skos:prefLabel "Formal Rule Match" .
+
+code:assessment\/HistoricalGold a skos:Concept ;
+    skos:definition "Independent historical gold-standard status, not truth." ;
+    skos:prefLabel "Historical Gold" .
+
+code:assessment\/PeriodVExclusion a skos:Concept ;
+    skos:definition "Explicit period-V exclusion flag; false is not authentication." ;
+    skos:prefLabel "Period VExclusion" .
+
+code:dimension\/AlignmentContext a dqv:Dimension ;
+    skos:prefLabel "Bilateral concordance context" .
+
+code:field\/ContextSHA256 a skos:Concept ;
+    skos:definition "Hash of context representation, not whole document." ;
+    skos:prefLabel "Context SHA256" .
+
+code:field\/ExportRowCount a skos:Concept ;
+    skos:definition "Number of exported rows, not deduplicated linguistic attestations." ;
+    skos:prefLabel "Export Row Count" .
+
+code:field\/NormalizedFieldsSHA256 a skos:Concept ;
+    skos:definition "Hash of normalized export fields, not raw row bytes." ;
+    skos:prefLabel "Normalized Fields SHA256" .
+
+code:field\/RawBracketEnd a skos:Concept ;
+    skos:definition "Raw closing bracket coordinate; endpoint convention not assumed." ;
+    skos:prefLabel "Raw Bracket End" .
+
+code:field\/RawBracketStart a skos:Concept ;
+    skos:definition "Raw opening bracket coordinate." ;
+    skos:prefLabel "Raw Bracket Start" .
+
+code:field\/RawSourceOffset a skos:Concept ;
+    skos:definition "Raw coordinate in processed text; OA normalized code-point coordinates not verified." ;
+    skos:prefLabel "Raw Source Offset" .
+
+code:field\/ReportedDating a skos:Concept ;
+    skos:definition "Verbatim source dating expression; no invented lexical beginning." ;
+    skos:prefLabel "Reported Dating" .
+
+code:field\/ReportedScope a skos:Concept ;
+    skos:definition "Verbatim source-specific scope; no invented sense identity." ;
+    skos:prefLabel "Reported Scope" .
+
+code:field\/ReviewedRecordKey a skos:Concept ;
+    skos:definition "Original key of reviewed record, not identifier of decision." ;
+    skos:prefLabel "Reviewed Record Key" .
+
+code:field\/SourceLocator a skos:Concept ;
+    skos:definition "Recorded source locator/access description, not verified character selector." ;
+    skos:prefLabel "Source Locator" .
+
+code:field\/WordingMarker a skos:Concept ;
+    skos:definition "Recorded archival wording marker; no invented quotation." ;
+    skos:prefLabel "Wording Marker" .
+
+code:metric\/StrongBilateralContext a dqv:Metric ;
+    skos:definition "Explicit context-threshold result." ;
+    dqv:expectedDataType xsd:boolean ;
+    dqv:inDimension code:dimension\/AlignmentContext .
+
+code:record\/Article a skos:Concept ;
+    skos:prefLabel "Article" .
+
+code:record\/Candidate a skos:Concept ;
+    skos:definition "Formal candidate record; no lexical entry is inferred." ;
+    skos:prefLabel "Candidate" .
+
+code:record\/ConcordanceAlignment a skos:Concept ;
+    skos:definition "Record of the alignment result, not the alignment activity or a unique identity." ;
+    skos:prefLabel "Concordance Alignment" .
+
+code:record\/ConcordanceExport a skos:Concept ;
+    skos:prefLabel "Concordance Export" .
+
+code:record\/ConcordanceExportRow a skos:Concept ;
+    skos:prefLabel "Concordance Export Row" .
+
+code:record\/CorpusMember a skos:Concept ;
+    skos:definition "Processed corpus member; distinct from work, edition and date of wording." ;
+    skos:prefLabel "Corpus Member" .
+
+code:record\/DocumentaryLayerAssessment a skos:Concept ;
+    skos:definition "Assessment concerning the admissibility of a specific witness for a period." ;
+    skos:prefLabel "Documentary Layer Assessment" .
+
+code:record\/ObservedTargetAudit a skos:Concept ;
+    skos:definition "Audit result; the tested rule is not a historical word-formation relation." ;
+    skos:prefLabel "Observed Target Audit" .
+
+code:record\/PhysicalSurfaceMatch a skos:Concept ;
+    skos:definition "Physical stand-off anchor; separate FrAC observation of the exact string." ;
+    skos:prefLabel "Physical Surface Match" .
+
+code:record\/ReportedExpression a skos:Concept ;
+    skos:prefLabel "Reported Expression" .
+
+code:record\/RetainedPositions a skos:Concept ;
+    skos:definition "Member of retained set of alternative positions, not resolved identity." ;
+    skos:prefLabel "Retained Positions" .
+
+code:record\/ReviewDecision a skos:Concept ;
+    skos:definition "Review result record; distinct from the reviewing activity and any belief in truth." ;
+    skos:prefLabel "Review Decision" .
+
+code:record\/SourceReport a skos:Concept ;
+    skos:definition "Record of a source statement; a lemonEty hypothesis is represented separately when warranted." ;
+    skos:prefLabel "Source Report" .
+
+code:record\/SourceReportCollection a skos:Concept ;
+    skos:definition "Audit record based on source reports." ;
+    skos:prefLabel "Source Report Collection" .
+
+code:record\/UniqueBilateralSelection a skos:Concept ;
+    skos:definition "Recorded unique strong bilateral match." ;
+    skos:prefLabel "Unique Bilateral Selection" .
+
+code:role\/AppliedDerivationRule a skos:Concept, prov:Role ;
+    skos:definition "Rule used to generate the candidate string; not a historical formation relation." ;
+    skos:prefLabel "Applied Derivation Rule" .
+
+code:role\/ExperimentalFamilyBase a skos:Concept, prov:Role ;
+    skos:definition "Selected verbal base (OntoLex entry), not a genealogical assertion." ;
+    skos:prefLabel "Experimental Family Base" .
+
+code:role\/MatchedDerivationRule a skos:Concept, prov:Role ;
+    skos:definition "Morph derivation rule matching formally; not historical derivation." ;
+    skos:prefLabel "Matched Derivation Rule" .
+
+code:scheme\/AdmissibilityVerdict dct:title "Admissibility Verdict" ;
+    a skos:ConceptScheme .
+
+code:scheme\/AlignmentStatus dct:title "Alignment Status" ;
+    a skos:ConceptScheme .
+
+code:scheme\/CataloguePeriod dct:title "Catalogue Period" ;
+    a skos:ConceptScheme .
+
+code:scheme\/DocumentaryLayer dct:title "Documentary Layer" ;
+    a skos:ConceptScheme .
+
+code:scheme\/DocumentVersionStatus dct:title "Document Version Status" ;
+    a skos:ConceptScheme .
+
+code:scheme\/HumanSourceVerification dct:title "Human Source Verification" ;
+    a skos:ConceptScheme .
+
+code:scheme\/OriginReportProfile dct:title "Origin Report Profile" ;
+    a skos:ConceptScheme .
+
+code:scheme\/ReportedOrigin dct:title "Reported Origin" ;
+    a skos:ConceptScheme .
+
+code:scheme\/ReportRole dct:title "Report Role" ;
+    a skos:ConceptScheme .
+
+code:scheme\/ReviewOutcome dct:title "Review Outcome" ;
+    a skos:ConceptScheme .
+
+code:scheme\/ReviewStage dct:title "Review Stage" ;
+    a skos:ConceptScheme .
+
+code:scheme\/SourceCoverage dct:title "Source Coverage" ;
+    a skos:ConceptScheme .
+
+code:scheme\/TemporalStatus dct:title "Temporal Status" ;
+    a skos:ConceptScheme .
+
+code:scheme\/VerificationStatus dct:title "Verification Status" ;
+    a skos:ConceptScheme .
+
+code:value\/AdmissibilityVerdict\/ABSTAIN_WEAK_OR_UNLINKED a skos:Concept ;
+    skos:inScheme code:scheme\/AdmissibilityVerdict ;
+    skos:notation "ABSTAIN_WEAK_OR_UNLINKED" ;
+    skos:prefLabel "abstain weak or unlinked" .
+
+code:value\/AdmissibilityVerdict\/ALL_TOP_CANDIDATES_EXCLUDED a skos:Concept ;
+    skos:inScheme code:scheme\/AdmissibilityVerdict ;
+    skos:notation "ALL_TOP_CANDIDATES_EXCLUDED" ;
+    skos:prefLabel "all top candidates excluded" .
+
+code:value\/AdmissibilityVerdict\/ALL_TOP_CANDIDATES_REFERENCE_1947 a skos:Concept ;
+    skos:inScheme code:scheme\/AdmissibilityVerdict ;
+    skos:notation "ALL_TOP_CANDIDATES_REFERENCE_1947" ;
+    skos:prefLabel "all top candidates reference 1947" .
+
+code:value\/AdmissibilityVerdict\/EXCLUDE_AS_ITALIAN_HISTORICAL_WITNESS_PERIOD_IV a skos:Concept ;
+    skos:inScheme code:scheme\/AdmissibilityVerdict ;
+    skos:notation "EXCLUDE_AS_ITALIAN_HISTORICAL_WITNESS_PERIOD_IV" ;
+    skos:prefLabel "exclude as italian historical witness period iv" .
+
+code:value\/AdmissibilityVerdict\/MIXED_TOP_CANDIDATES a skos:Concept ;
+    skos:inScheme code:scheme\/AdmissibilityVerdict ;
+    skos:notation "MIXED_TOP_CANDIDATES" ;
+    skos:prefLabel "mixed top candidates" .
+
+code:value\/AdmissibilityVerdict\/NO_EXCLUSION_FOUND_NOT_VALIDATED a skos:Concept ;
+    skos:inScheme code:scheme\/AdmissibilityVerdict ;
+    skos:notation "NO_EXCLUSION_FOUND_NOT_VALIDATED" ;
+    skos:prefLabel "no exclusion found not validated" .
+
+code:value\/AlignmentStatus\/AMBIGUOUS a skos:Concept ;
+    skos:inScheme code:scheme\/AlignmentStatus ;
+    skos:notation "AMBIGUOUS" ;
+    skos:prefLabel "ambiguous" .
+
+code:value\/AlignmentStatus\/UNIQUE_BILATERAL a skos:Concept ;
+    skos:inScheme code:scheme\/AlignmentStatus ;
+    skos:notation "UNIQUE_BILATERAL" ;
+    skos:prefLabel "unique bilateral" .
+
+code:value\/AlignmentStatus\/UNIQUE_WEAK a skos:Concept ;
+    skos:inScheme code:scheme\/AlignmentStatus ;
+    skos:notation "UNIQUE_WEAK" ;
+    skos:prefLabel "unique weak" .
+
+code:value\/CataloguePeriod\/I a skos:Concept ;
+    skos:inScheme code:scheme\/CataloguePeriod ;
+    skos:notation "I" ;
+    skos:prefLabel "i" .
+
+code:value\/CataloguePeriod\/II a skos:Concept ;
+    skos:inScheme code:scheme\/CataloguePeriod ;
+    skos:notation "II" ;
+    skos:prefLabel "ii" .
+
+code:value\/CataloguePeriod\/III a skos:Concept ;
+    skos:inScheme code:scheme\/CataloguePeriod ;
+    skos:notation "III" ;
+    skos:prefLabel "iii" .
+
+code:value\/CataloguePeriod\/IV a skos:Concept ;
+    skos:inScheme code:scheme\/CataloguePeriod ;
+    skos:notation "IV" ;
+    skos:prefLabel "iv" .
+
+code:value\/CataloguePeriod\/V a skos:Concept ;
+    skos:inScheme code:scheme\/CataloguePeriod ;
+    skos:notation "V" ;
+    skos:prefLabel "v" .
+
+code:value\/DocumentaryLayer\/MODERN_EDITORIAL_ANNOTATION a skos:Concept ;
+    skos:inScheme code:scheme\/DocumentaryLayer ;
+    skos:notation "MODERN_EDITORIAL_ANNOTATION" ;
+    skos:prefLabel "modern editorial annotation" .
+
+code:value\/DocumentVersionStatus\/FROM_2014_EXPLICIT a skos:Concept ;
+    skos:inScheme code:scheme\/DocumentVersionStatus ;
+    skos:notation "FROM_2014_EXPLICIT" ;
+    skos:prefLabel "from 2014 explicit" .
+
+code:value\/DocumentVersionStatus\/UNTIL_2013_UNDATED_START a skos:Concept ;
+    skos:inScheme code:scheme\/DocumentVersionStatus ;
+    skos:notation "UNTIL_2013_UNDATED_START" ;
+    skos:prefLabel "until 2013 undated start" .
+
+code:value\/HumanSourceVerification\/NOT_ATTESTED a skos:Concept ;
+    skos:inScheme code:scheme\/HumanSourceVerification ;
+    skos:notation "NOT_ATTESTED" ;
+    skos:prefLabel "not attested" .
+
+code:value\/OriginReportProfile\/ALTERNATIVE_ORIGIN_CLASSES a skos:Concept ;
+    skos:inScheme code:scheme\/OriginReportProfile ;
+    skos:notation "ALTERNATIVE_ORIGIN_CLASSES" ;
+    skos:prefLabel "alternative origin classes" .
+
+code:value\/OriginReportProfile\/EXTERNAL_ONLY_REPORTED a skos:Concept ;
+    skos:inScheme code:scheme\/OriginReportProfile ;
+    skos:notation "EXTERNAL_ONLY_REPORTED" ;
+    skos:prefLabel "external only reported" .
+
+code:value\/OriginReportProfile\/ITALIAN_ONLY_REPORTED a skos:Concept ;
+    skos:inScheme code:scheme\/OriginReportProfile ;
+    skos:notation "ITALIAN_ONLY_REPORTED" ;
+    skos:prefLabel "italian only reported" .
+
+code:value\/OriginReportProfile\/NO_EXPLICIT_ORIGIN a skos:Concept ;
+    skos:inScheme code:scheme\/OriginReportProfile ;
+    skos:notation "NO_EXPLICIT_ORIGIN" ;
+    skos:prefLabel "no explicit origin" .
+
+code:value\/ReportedOrigin\/EXTERNAL a skos:Concept ;
+    skos:inScheme code:scheme\/ReportedOrigin ;
+    skos:notation "EXTERNAL" ;
+    skos:prefLabel "external" .
+
+code:value\/ReportedOrigin\/ITALIAN a skos:Concept ;
+    skos:inScheme code:scheme\/ReportedOrigin ;
+    skos:notation "ITALIAN" ;
+    skos:prefLabel "italian" .
+
+code:value\/ReportRole\/COMPARANDUM_ONLY a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "COMPARANDUM_ONLY" ;
+    skos:prefLabel "comparandum only" .
+
+code:value\/ReportRole\/EXTERNAL_ETYM a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "EXTERNAL_ETYM" ;
+    skos:prefLabel "external etym" .
+
+code:value\/ReportRole\/ITALIAN_DERIVATION a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "ITALIAN_DERIVATION" ;
+    skos:prefLabel "italian derivation" .
+
+code:value\/ReportRole\/LEXICAL_RECORD_ONLY a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "LEXICAL_RECORD_ONLY" ;
+    skos:prefLabel "lexical record only" .
+
+code:value\/ReportRole\/NO_EXPLICIT_ETYMOLOGY a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "NO_EXPLICIT_ETYMOLOGY" ;
+    skos:prefLabel "no explicit etymology" .
+
+code:value\/ReportRole\/SENSE_CALQUE a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "SENSE_CALQUE" ;
+    skos:prefLabel "sense calque" .
+
+code:value\/ReportRole\/SENSE_INFLUENCE a skos:Concept ;
+    skos:inScheme code:scheme\/ReportRole ;
+    skos:notation "SENSE_INFLUENCE" ;
+    skos:prefLabel "sense influence" .
+
+code:value\/ReviewOutcome\/ACCEPTED_AI_CONFIRMATION a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewOutcome ;
+    skos:notation "ACCEPTED_AI_CONFIRMATION" ;
+    skos:prefLabel "accepted ai confirmation" .
+
+code:value\/ReviewOutcome\/ACCEPTED_AI_CORRECTION a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewOutcome ;
+    skos:notation "ACCEPTED_AI_CORRECTION" ;
+    skos:prefLabel "accepted ai correction" .
+
+code:value\/ReviewStage\/V18_ARCHIVE a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewStage ;
+    skos:notation "V18_ARCHIVE" ;
+    skos:prefLabel "v18 archive" .
+
+code:value\/ReviewStage\/V26_AUDIT a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewStage ;
+    skos:notation "V26_AUDIT" ;
+    skos:prefLabel "v26 audit" .
+
+code:value\/ReviewStage\/V27_AUDIT a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewStage ;
+    skos:notation "V27_AUDIT" ;
+    skos:prefLabel "v27 audit" .
+
+code:value\/ReviewStage\/V29_SUPPLEMENT_2026-12-02 a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewStage ;
+    skos:notation "V29_SUPPLEMENT_2026-12-02" ;
+    skos:prefLabel "v29 supplement 2026-12-02" .
+
+code:value\/ReviewStage\/V30_ACCEPTED_AI_REVIEW a skos:Concept ;
+    skos:inScheme code:scheme\/ReviewStage ;
+    skos:notation "V30_ACCEPTED_AI_REVIEW" ;
+    skos:prefLabel "v30 accepted ai review" .
+
+code:value\/SourceCoverage\/ONE_SOURCE_RECHECKED a skos:Concept ;
+    skos:inScheme code:scheme\/SourceCoverage ;
+    skos:notation "ONE_SOURCE_RECHECKED" ;
+    skos:prefLabel "one source rechecked" .
+
+code:value\/SourceCoverage\/SECOND_NOT_VERIFIED a skos:Concept ;
+    skos:inScheme code:scheme\/SourceCoverage ;
+    skos:notation "SECOND_NOT_VERIFIED" ;
+    skos:prefLabel "second not verified" .
+
+code:value\/SourceCoverage\/TWO_EDITORIAL_SOURCES a skos:Concept ;
+    skos:inScheme code:scheme\/SourceCoverage ;
+    skos:notation "TWO_EDITORIAL_SOURCES" ;
+    skos:prefLabel "two editorial sources" .
+
+code:value\/TemporalStatus\/EXCLUDE_1999_ATTESTED_WORDING a skos:Concept ;
+    skos:inScheme code:scheme\/TemporalStatus ;
+    skos:notation "EXCLUDE_1999_ATTESTED_WORDING" ;
+    skos:prefLabel "exclude 1999 attested wording" .
+
+code:value\/TemporalStatus\/EXCLUDE_2001_ATTESTED_WORDING a skos:Concept ;
+    skos:inScheme code:scheme\/TemporalStatus ;
+    skos:notation "EXCLUDE_2001_ATTESTED_WORDING" ;
+    skos:prefLabel "exclude 2001 attested wording" .
+
+code:value\/TemporalStatus\/EXCLUDE_2014_VERSION a skos:Concept ;
+    skos:inScheme code:scheme\/TemporalStatus ;
+    skos:notation "EXCLUDE_2014_VERSION" ;
+    skos:prefLabel "exclude 2014 version" .
+
+code:value\/TemporalStatus\/NOT_EXCLUDED_UNDATED a skos:Concept ;
+    skos:inScheme code:scheme\/TemporalStatus ;
+    skos:notation "NOT_EXCLUDED_UNDATED" ;
+    skos:prefLabel "not excluded undated" .
+
+code:value\/TemporalStatus\/OTHER_TEXT_NOT_VERSION_AUDITED a skos:Concept ;
+    skos:inScheme code:scheme\/TemporalStatus ;
+    skos:notation "OTHER_TEXT_NOT_VERSION_AUDITED" ;
+    skos:prefLabel "other text not version audited" .
+
+code:value\/TemporalStatus\/REFERENCE_1947_WORDING a skos:Concept ;
+    skos:inScheme code:scheme\/TemporalStatus ;
+    skos:notation "REFERENCE_1947_WORDING" ;
+    skos:prefLabel "reference 1947 wording" .
+
+code:value\/VerificationStatus\/AI_ASSISTED_SOURCE_TEXT_RECHECK a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "AI_ASSISTED_SOURCE_TEXT_RECHECK" ;
+    skos:prefLabel "ai assisted source text recheck" .
+
+code:value\/VerificationStatus\/AI_REVIEW_INDEXED_TEXT a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "AI_REVIEW_INDEXED_TEXT" ;
+    skos:prefLabel "ai review indexed text" .
+
+code:value\/VerificationStatus\/AI_REVIEW_SOURCE_TEXT a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "AI_REVIEW_SOURCE_TEXT" ;
+    skos:prefLabel "ai review source text" .
+
+code:value\/VerificationStatus\/PDF_TEXT_CHECKED_PAGE_IMAGE_UNAVAILABLE a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "PDF_TEXT_CHECKED_PAGE_IMAGE_UNAVAILABLE" ;
+    skos:prefLabel "pdf text checked page image unavailable" .
+
+code:value\/VerificationStatus\/SEARCH_EXCERPT_CHECKED a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "SEARCH_EXCERPT_CHECKED" ;
+    skos:prefLabel "search excerpt checked" .
+
+code:value\/VerificationStatus\/SOURCE_TEXT_CHECKED a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "SOURCE_TEXT_CHECKED" ;
+    skos:prefLabel "source text checked" .
+
+code:value\/VerificationStatus\/V3_SOURCE_TEXT_CHECKED a skos:Concept ;
+    skos:inScheme code:scheme\/VerificationStatus ;
+    skos:notation "V3_SOURCE_TEXT_CHECKED" ;
+    skos:prefLabel "v3 source text checked" .

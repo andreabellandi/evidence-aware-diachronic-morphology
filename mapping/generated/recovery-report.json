@@ -1,0 +1,17 @@
+{
+  "sourceTriples": 10690,
+  "mappedTriples": 40466,
+  "recoveredTriples": 10690,
+  "missing": 0,
+  "extra": 0,
+  "localProperties": 0,
+  "localClasses": 0,
+  "standardPredicates": 55,
+  "standardClasses": 27,
+  "recordCount": 1147,
+  "baseEntries": 40,
+  "morphRules": 2,
+  "fracAttestations": 337,
+  "sourceEtymologyHypotheses": 94,
+  "explicitSourceScopedEtyLinks": 26
+}

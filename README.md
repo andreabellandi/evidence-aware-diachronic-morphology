@@ -52,3 +52,7 @@ Zenodo: [DOI 10.5281/zenodo.24746901](https://doi.org/10.5281/zenodo.24746901). 
 Use [CITATION.cff](CITATION.cff) to cite the research materials. Original code, queries and constraints: MIT; original contributions to derived data and documentation: CC BY-NC 4.0, subject to source rights. See [license scope](LICENSE.md).
 
 Scientific snapshot: **v30**. Public package: **v1.0**. See [release metadata](release.json) for graph fingerprints and [archive details](docs/RELEASE.md) for the versioned deposit.
+
+## Standards-only ontology migration (draft)
+
+[Mapping and tested public-graph conversion](mapping/README.md): all 64 predicates are mapped without new domain classes or properties. The lossless round-trip test recovered all 10,690 original triples. This is a separate draft, not a replacement for the frozen v1.0 research release; native migrated SPARQL and SHACL evaluation are pending.
