@@ -1,4 +1,4 @@
-import {loadGraph,buildCoarse,candidates,neighbourhood,evidence,executeQuery,compareTask,evaluateLab} from "./companion-engine.mjs";
+import {loadGraph,buildCoarse,candidates,navigationIndex,neighbourhood,evidence,executeQuery,compareTask,evaluateLab} from "./companion-engine.mjs";
 let ox,qualified,coarse;
 async function loadOxigraph(){
   const sources=[new URL("./vendor/oxigraph/web.js",import.meta.url).href,"https://cdn.jsdelivr.net/npm/oxigraph@0.5.11/web.js","https://unpkg.com/oxigraph@0.5.11/web.js"];
@@ -8,7 +8,7 @@ async function loadOxigraph(){
 self.onmessage=async({data:m})=>{
   const emit=(type,value)=>self.postMessage({id:m.id,type,value});
   try{
-    if(m.action==="init"){const mod=await loadOxigraph();ox=mod.mod;const response=await fetch("./companion-data/graphs/v30_query_projection.ttl",{cache:"no-cache"});if(!response.ok)throw Error("Turtle file: HTTP "+response.status);const r=await loadGraph(ox,await response.arrayBuffer(),m.metadata);qualified=r.graph;coarse=await buildCoarse(ox,qualified);emit("result",{hash:r.hash,count:r.count,coarseCount:Number(executeQuery(coarse,"SELECT (COUNT(*) AS ?n) WHERE {?s ?p ?o}").rows[0][0]),index:candidates(qualified),engine:mod.source});return;}
+    if(m.action==="init"){const mod=await loadOxigraph();ox=mod.mod;const response=await fetch("./companion-data/graphs/v30_query_projection.ttl",{cache:"no-cache"});if(!response.ok)throw Error("Turtle file: HTTP "+response.status);const r=await loadGraph(ox,await response.arrayBuffer(),m.metadata);qualified=r.graph;coarse=await buildCoarse(ox,qualified);emit("result",{hash:r.hash,count:r.count,coarseCount:Number(executeQuery(coarse,"SELECT (COUNT(*) AS ?n) WHERE {?s ?p ?o}").rows[0][0]),index:candidates(qualified),navigation:navigationIndex(qualified),engine:mod.source});return;}
     if(!qualified||!coarse)throw Error("RDF engine not ready");
     if(m.action==="query"){if(!["qualified","coarse"].includes(m.dataset))throw Error("Unknown dataset");emit("result",executeQuery(m.dataset==="coarse"?coarse:qualified,m.query));}
     else if(m.action==="node")emit("result",neighbourhood(ox,qualified,m.iri));

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createRequire} from "node:module";
-import {loadGraph,buildCoarse,candidates,evidence,neighbourhood,executeQuery,compareTask,evaluateLab} from "./companion-engine.mjs";
+import {loadGraph,buildCoarse,candidates,evidence,neighbourhood,navigationIndex,NS,executeQuery,compareTask,evaluateLab} from "./companion-engine.mjs";
 const ox=createRequire(import.meta.url)("oxigraph"),root=new URL("./companion-data/",import.meta.url);
 const read=p=>readFile(new URL(p,root)),json=async p=>JSON.parse(await read(p));
 const [metadata,tasks,refs]=await Promise.all([json("release.json"),json("queries/tasks.json"),json("results/public_replay_answers.json")]);
@@ -10,6 +10,7 @@ assert.equal(count,10690);console.log("Verified frozen graph",hash);
 const coarse=await buildCoarse(ox,graph),index=candidates(graph);
 assert.equal(new Set(index.map(c=>c.family)).size,40);assert.equal(index.length,78);assert.equal(index.filter(c=>c.observed).length,57);
 const nav=index.find(c=>c.lemma==="navigazione");assert(nav);const ev=evidence(ox,graph,nav.iri);assert.equal(ev.reports.length,2);assert.equal(ev.positions.length,3);assert.equal(ev.aligns.length,3);assert(neighbourhood(ox,graph,nav.iri).edges.length>0);
+const navigation=navigationIndex(graph);assert(navigation.records.includes(nav.iri));assert(navigation.references.includes(NS.pilot+"base-F041"));assert(navigation.references.includes(NS.pilot+"R_ZIONE"));assert(!navigation.records.includes(NS.e+"Candidate"));assert(!navigation.references.includes(NS.e+"Candidate"));assert(navigation.sources.includes("https://www.treccani.it/vocabolario/navigazione/"));
 const outcomes=tasks.map(t=>compareTask(t,refs[t.id],executeQuery(graph,t.sparql),executeQuery(coarse,t.sparql)));
 console.table(outcomes.map(({id,qualified,coarse})=>({id,qualified,coarse})));
 assert.equal(outcomes.filter(x=>x.qualified==="MATCH").length,26);assert.equal(outcomes.filter(x=>x.coarse==="MATCH").length,8);assert.equal(outcomes.filter(x=>x.coarse==="NOT_SUPPORTED").length,18);

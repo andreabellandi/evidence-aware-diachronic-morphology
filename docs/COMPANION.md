@@ -17,10 +17,13 @@ Open http://localhost:8000/. The file:// protocol does not support the fetch/mod
 ## Reviewer workflow
 
 - Overview: guided examples linked to the research questions.
-- Explore RDF: lexical candidate/family search, source reports, surface matches, alignments, and resource-neighbour navigation over actual RDF edges. The query projection omits parts of the full lexical ontology layer; no invented links are displayed.
+- Explore RDF: lexical candidate/family search, source reports, surface matches, alignments, and resource-neighbour navigation over actual RDF edges. Inspect scrolls directly to the resource inspector and displays the full IRI and statement counts. Only resources described in the public projection, or family/rule identifiers with meaningful incoming references, are local navigation targets; predicates and class identifiers without records remain plain text. Recorded source URLs open externally. The query projection omits parts of the full lexical ontology layer; no invented links are displayed.
 - SPARQL: editable SELECT/ASK workbench, all 26 released queries, qualified and reduced projections, archived SQL reference, live replay and CSV export.
 - Integrity: evaluate the selected archived SPARQL constraint on a temporary copy with two controlled alterations. View/download the archived full-graph SHACL reports separately.
+- Namespaces: full IRI, short prefix, role, example terms and Turtle alias for every displayed namespace. The project prefixes are not OntoLex standards. The keyword `a` is distinct from the alignment prefix `a:`.
 - Data & citation: versioned deposit, downloads and independent reproduction instructions.
+
+“Experimental dataset (v30)” denotes the fixed selected corpus exports and derived records used in the experiment. “Not observed” refers only to these data, not the historical nonexistence of a form. Tables preserve complete words, identifiers and column headings; horizontally scrollable tables accommodate wide data.
 
 ## Runtime and scope
 

@@ -1,4 +1,4 @@
-export const NS={pilot:"https://example.org/ontolex-morph-pilot#",e:"https://example.org/ontolex-morph-pilot/v25/",a:"https://example.org/ontolex-morph-pilot/v26/",v:"https://example.org/ontolex-morph-pilot/v27/",n:"https://example.org/ontolex-morph-pilot/v29/",h:"https://example.org/ontolex-morph-pilot/v30/",rdf:"http://www.w3.org/1999/02/22-rdf-syntax-ns#",dct:"http://purl.org/dc/terms/"};
+export const NS={pilot:"https://example.org/ontolex-morph-pilot#",e:"https://example.org/ontolex-morph-pilot/v25/",a:"https://example.org/ontolex-morph-pilot/v26/",v:"https://example.org/ontolex-morph-pilot/v27/",n:"https://example.org/ontolex-morph-pilot/v29/",h:"https://example.org/ontolex-morph-pilot/v30/",rdf:"http://www.w3.org/1999/02/22-rdf-syntax-ns#",dct:"http://purl.org/dc/terms/",xsd:"http://www.w3.org/2001/XMLSchema#"};
 const u=(prefix,local)=>NS[prefix]+local;
 export async function sha256(bytes){return [...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(n=>n.toString(16).padStart(2,"0")).join("");}
 export function normalize(rows){return rows.map(r=>JSON.stringify(r.map(x=>x==null?"":String(x)))).sort();}
@@ -36,6 +36,23 @@ export function candidates(graph){
   return [...new Map(values.map(c=>[c.iri,{...c,base:c.base||bases.get(c.family)||c.family.split("-").pop()}])).values()].sort((a,b)=>a.base.localeCompare(b.base)||a.lemma.localeCompare(b.lemma));
 }
 function term(t){return {type:t.termType==="NamedNode"?"uri":t.termType==="BlankNode"?"bnode":t.termType==="Literal"?"literal":t.termType,value:t.value,language:t.language||"",datatype:t.datatype?.value||""};}
+// Index the resources that the public projection can actually describe.
+// A referenced family/rule has meaningful incoming relations, even if its own
+// ontology description is absent. Class names and arbitrary vocabulary IRIs
+// must not become dead local links. Only source-attribution URLs are external links.
+export function navigationIndex(g){
+  const records=new Set(),references=new Set(),sources=new Set();
+  for(const q of g.match()){
+    if(q.subject.termType==="NamedNode")records.add(q.subject.value);
+    else if(q.subject.termType==="BlankNode")records.add("_:"+q.subject.value);
+    if(q.object.termType!=="NamedNode")continue;
+    const value=q.object.value;
+    if(q.predicate.value===NS.dct+"source"&&/^https?:\/\//i.test(value)&&!value.startsWith("https://example.org/"))sources.add(value);
+    if(value.startsWith(NS.pilot)&&/^(base-F\d+|R_[A-Z0-9_]+)$/.test(value.slice(NS.pilot.length)))references.add(value);
+  }
+  for(const iri of records)references.delete(iri);
+  return {records:[...records],references:[...references],sources:[...sources]};
+}
 export function neighbourhood(ox,g,iri){
   const node=iri.startsWith("_:")?ox.blankNode(iri.slice(2)):ox.namedNode(iri);
   return {iri,edges:[...g.match(node,null,null,null).map(q=>({dir:"out",predicate:q.predicate.value,term:term(q.object)})),...g.match(null,null,node,null).map(q=>({dir:"in",predicate:q.predicate.value,term:term(q.subject)}))].sort((a,b)=>a.dir.localeCompare(b.dir)||a.predicate.localeCompare(b.predicate)||a.term.value.localeCompare(b.term.value))};
@@ -59,6 +76,6 @@ export function evaluateLab(ox,graph,mutation){
   if(mutation==="remove")clone.update("DELETE DATA { <"+LAB_POSITIONS[1]+"> <"+u("e","excludedPeriodV")+"> true }");
   if(mutation==="weak")clone.update("DELETE DATA { <"+a+"> <"+u("a","strongBilateral")+"> true }; INSERT DATA { <"+a+"> <"+u("a","strongBilateral")+"> false }");
   const related=objects(ox,clone,a,u("a","possibleSurfaceMatch")),verdict=first(ox,clone,a,u("a","verdict")),strong=first(ox,clone,a,u("a","strongBilateral"));
-  if(related.length!==2||verdict!=="ALL_TOP_CANDIDATES_EXCLUDED")throw Error("Frozen demonstration record not found");
+  if(related.length!==2||verdict!=="ALL_TOP_CANDIDATES_EXCLUDED")throw Error("Demonstration record not found in experimental dataset (v30)");
   const result=executeQuery(clone,LAB_QUERY);return {query:LAB_QUERY,mutation,verdict,strong,positions:related.map(p=>({iri:p,offset:first(ox,clone,p,u("e","offset")),explicit:objects(ox,clone,p,u("e","excludedPeriodV")).some(x=>["true","1"].includes(x))})),violations:result.rows.length,focus:result.rows.map(x=>x[0])};
 }
