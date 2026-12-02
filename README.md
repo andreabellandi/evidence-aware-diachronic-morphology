@@ -41,4 +41,8 @@ The script recomputes SQL reference answers and runs all 26 SPARQL queries on th
 
 The public projection reproduces the query results; it is **not** the complete validated graph. The original source texts, concordance contexts and internal review notes are not redistributed. The source interpretations are not an independent philological gold standard. See [data provenance and rights](docs/DATA.md).
 
-Scientific snapshot: **v30**. Public package: **v1.0-rc1**. See [release metadata](release.json) for graph fingerprints.
+## Citation and licensing
+
+Use [CITATION.cff](CITATION.cff) to cite the research materials. Original code, queries and constraints: MIT; original contributions to derived data and documentation: CC BY-NC 4.0, subject to source rights. See [license scope](LICENSE.md).
+
+Scientific snapshot: **v30**. Public package: **v1.0**. See [release metadata](release.json) for graph fingerprints and [deposit instructions](docs/RELEASE.md) for the versioned archive.

@@ -1,5 +1,5 @@
 {
-  "release": "v1.0-rc1",
+  "release": "v1.0",
   "scientific_snapshot": "v30",
   "full_graph_triples": 50124,
   "full_graph_sha256": "e1f70cc9176c764f3c0d0af516a0a00d8baf9d5dad1bc73951df5e420cf1846e",
@@ -9,5 +9,11 @@
   "final_shacl_expected_outcomes": 7,
   "final_shacl_scope": "Exact restricted v30 graph, not the public query projection",
   "source_review_scope": "AI-assisted documentary assessment; author accepted proposals; item-level human source verification not attested",
-  "public_status": "Public query-replay package; no DOI assigned. Full graph restricted."
+  "public_status": "Public query-replay package prepared for versioned release; no DOI assigned. Full graph restricted.",
+  "licensing": {
+    "original_code_queries_shapes": "MIT",
+    "project_original_contributions_to_data_results_documentation": "CC-BY-NC-4.0",
+    "third_party_material": "Original source terms; see LICENSE.md",
+    "scope": "Different licenses apply to different components."
+  }
 }

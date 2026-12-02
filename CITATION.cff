@@ -1,0 +1,18 @@
+cff-version: "1.2.0"
+message: "Please cite this research dataset and reproducibility package. For component-specific licenses, see LICENSE.md."
+title: "Evidence-aware Diachronic Morphology: Research Materials"
+type: dataset
+authors:
+  - family-names: Bellandi
+    given-names: Andrea
+version: "1.0"
+repository-code: "https://github.com/andreabellandi/evidence-aware-diachronic-morphology"
+url: "https://github.com/andreabellandi/evidence-aware-diachronic-morphology"
+abstract: "Derived documentary evidence, RDF query projection, SPARQL queries, SHACL constraints, reproducibility scripts and archived validation results accompanying research on evidence-aware diachronic morphology using OntoLex-Morph. Scientific snapshot v30; the complete validated graph is restricted."
+keywords:
+  - diachronic morphology
+  - historical linguistics
+  - Linguistic Linked Data
+  - OntoLex-Morph
+  - documentary evidence
+  - reproducibility
