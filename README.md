@@ -43,6 +43,8 @@ The public projection reproduces the query results; it is **not** the complete v
 
 ## Citation and licensing
 
+Zenodo: [DOI 10.5281/zenodo.24746901](https://doi.org/10.5281/zenodo.24746901). The exact experimental package is [GitHub release v1.0](https://github.com/andreabellandi/evidence-aware-diachronic-morphology/releases/tag/v1.0).
+
 Use [CITATION.cff](CITATION.cff) to cite the research materials. Original code, queries and constraints: MIT; original contributions to derived data and documentation: CC BY-NC 4.0, subject to source rights. See [license scope](LICENSE.md).
 
-Scientific snapshot: **v30**. Public package: **v1.0**. See [release metadata](release.json) for graph fingerprints and [deposit instructions](docs/RELEASE.md) for the versioned archive.
+Scientific snapshot: **v30**. Public package: **v1.0**. See [release metadata](release.json) for graph fingerprints and [archive details](docs/RELEASE.md) for the versioned deposit.

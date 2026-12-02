@@ -1,13 +1,13 @@
 # Versioned archival deposit
 
-Public package: **v1.0**. Scientific snapshot: **v30**. The DOI has not yet been assigned.
+Public package: **v1.0**. Scientific snapshot: **v30**.
 
-1. Before archiving, confirm creator metadata (including any additional research-material contributors) in `CITATION.cff`, and the scope of reuse permissions in `LICENSE.md`.
-2. Connect the public repository to Zenodo at https://zenodo.org/account/settings/github/ and enable it before publishing a release.
-3. Create a GitHub release with tag `v1.0`, title `v1.0 - Research materials (scientific snapshot v30)`, and the release-ready commit as the target.
-4. Check the Zenodo record and its version DOI. The record should identify the data and code as a mixed research package: original code/queries/shapes are MIT, original project contributions to data/results/documentation are CC BY-NC 4.0, and third-party rights remain unaffected. Do not select a blanket permissive license for all files. If the imported license metadata is incomplete, correct it and retain the component-specific scope in the description.
-5. Add the actual version DOI to the paper's Data Availability Statement. Cite that version, not just the evolving repository.
+- GitHub release: https://github.com/andreabellandi/evidence-aware-diachronic-morphology/releases/tag/v1.0
+- Exact release commit: `9fde44069795cf66ccd3831152b7de23ebe53d74`
+- Zenodo DOI supplied by the maintainer: [10.5281/zenodo.24746901](https://doi.org/10.5281/zenodo.24746901).
+
+The GitHub release and commit were verified. Zenodo record metadata was not independently retrievable at the time of this documentation update; confirm the version-specific DOI and creator metadata against the deposit record before submission. The v1.0 tag has not been moved. The DOI and citation metadata have been added to the main branch after the release; no scientific data, queries, shapes or validation results have changed.
+
+The mixed research package licenses original code, queries and shapes under MIT and original project contributions to derived data, results and documentation under CC BY-NC 4.0, subject to third-party rights. See [LICENSE.md](../LICENSE.md) and [data provenance](DATA.md).
 
 Release description: public query-replay package for the revised v30 research dataset. It preserves 125 source reports, 204 accepted AI-assisted review decisions, 26 executable research questions, the 10,690-triple query projection and archived reports for the seven full-graph SHACL tests. The 50,124-triple complete graph and source texts are restricted; full-graph SHACL replay requires authorized access. The public projection reproduces the 26 reference answers but is not the graph validated by SHACL.
-
-Official integration guidance: https://help.zenodo.org/docs/github/enable-repository/ and https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content

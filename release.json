@@ -9,11 +9,16 @@
   "final_shacl_expected_outcomes": 7,
   "final_shacl_scope": "Exact restricted v30 graph, not the public query projection",
   "source_review_scope": "AI-assisted documentary assessment; author accepted proposals; item-level human source verification not attested",
-  "public_status": "Public query-replay package prepared for versioned release; no DOI assigned. Full graph restricted.",
+  "public_status": "GitHub release v1.0 published. Zenodo DOI supplied by maintainer. Full graph restricted.",
   "licensing": {
     "original_code_queries_shapes": "MIT",
     "project_original_contributions_to_data_results_documentation": "CC-BY-NC-4.0",
     "third_party_material": "Original source terms; see LICENSE.md",
     "scope": "Different licenses apply to different components."
-  }
+  },
+  "github_release_url": "https://github.com/andreabellandi/evidence-aware-diachronic-morphology/releases/tag/v1.0",
+  "github_release_commit": "9fde44069795cf66ccd3831152b7de23ebe53d74",
+  "zenodo_doi": "10.5281/zenodo.24746901",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.24746901",
+  "zenodo_verification": "DOI provided by maintainer; GitHub release and exact commit independently verified. Zenodo record metadata, including whether this is a version-specific or concept DOI, could not be retrieved."
 }

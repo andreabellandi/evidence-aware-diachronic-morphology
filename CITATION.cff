@@ -6,6 +6,10 @@ authors:
   - family-names: Bellandi
     given-names: Andrea
 version: "1.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24746901"
+    description: "Zenodo deposit identifier provided by the maintainer; version-level record metadata not independently retrieved."
 repository-code: "https://github.com/andreabellandi/evidence-aware-diachronic-morphology"
 url: "https://github.com/andreabellandi/evidence-aware-diachronic-morphology"
 abstract: "Derived documentary evidence, RDF query projection, SPARQL queries, SHACL constraints, reproducibility scripts and archived validation results accompanying research on evidence-aware diachronic morphology using OntoLex-Morph. Scientific snapshot v30; the complete validated graph is restricted."
