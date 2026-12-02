@@ -1,0 +1,44 @@
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX morph: <http://www.w3.org/ns/lemon/morph#>
+PREFIX frac: <http://www.w3.org/ns/lemon/frac#>
+PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?source ?role ?scope ?related ?url WHERE {
+  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:subject ?_p50 .
+  ?_p50 dct:type code:record\/Candidate .
+  ?_p50 rdf:value "produzione" .
+  ?a dct:hasPart ?_p51 .
+  ?_p51 dct:type code:record\/SourceReportCollection .
+  ?_p51 prov:hadMember ?r .
+  ?r dct:source ?_p52 .
+  ?_p52 dct:isPartOf ?_p53 .
+  ?_p53 dct:title ?source .
+  ?_p54 oa:hasTarget ?r .
+  ?_p54 a oa:Annotation .
+  ?_p54 oa:hasBody ?_p55 .
+  ?_p55 skos:inScheme code:scheme\/ReportRole .
+  ?_p55 skos:notation ?role .
+  ?r dct:hasPart ?_p56 .
+  ?_p56 dct:type code:field\/ReportedScope .
+  ?_p56 rdf:value ?scope .
+  ?r dct:source ?url .
+  OPTIONAL {
+  ?r dct:hasPart ?_p57 .
+  ?_p57 dct:type code:record\/ReportedExpression .
+  ?_p57 rdf:value ?related .
+  }
+}

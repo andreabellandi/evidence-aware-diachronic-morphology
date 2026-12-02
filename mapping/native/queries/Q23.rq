@@ -1,0 +1,44 @@
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX morph: <http://www.w3.org/ns/lemon/morph#>
+PREFIX frac: <http://www.w3.org/ns/lemon/frac#>
+PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?offset ?status ?verdict WHERE {
+  ?a dct:type code:record\/ConcordanceAlignment .
+  ?a prov:wasDerivedFrom ?_p100 .
+  ?_p100 dct:type code:record\/ConcordanceExportRow .
+  ?_p100 dct:isPartOf ?_p101 .
+  ?_p101 dct:identifier "data_zione.csv" .
+  ?a prov:wasDerivedFrom ?_p102 .
+  ?_p102 dct:type code:record\/ConcordanceExportRow .
+  ?_p102 dct:identifier "23781"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  ?_p103 oa:hasTarget ?a .
+  ?_p103 a oa:Annotation .
+  ?_p103 oa:hasBody ?_p104 .
+  ?_p104 skos:inScheme code:scheme\/AlignmentStatus .
+  ?_p104 skos:notation ?status .
+  ?_p105 oa:hasTarget ?a .
+  ?_p105 a oa:Annotation .
+  ?_p105 oa:hasBody ?_p106 .
+  ?_p106 skos:inScheme code:scheme\/AdmissibilityVerdict .
+  ?_p106 skos:notation ?verdict .
+  ?a dct:hasPart ?_p107 .
+  ?_p107 dct:type code:record\/RetainedPositions .
+  ?_p107 prov:hadMember ?s .
+  ?s dct:hasPart ?_p108 .
+  ?_p108 dct:type code:field\/RawSourceOffset .
+  ?_p108 rdf:value ?offset .
+}

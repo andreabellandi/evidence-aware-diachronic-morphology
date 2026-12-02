@@ -1,0 +1,46 @@
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX morph: <http://www.w3.org/ns/lemon/morph#>
+PREFIX frac: <http://www.w3.org/ns/lemon/frac#>
+PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?file ?row ?lemma ?offset ?period ?layer ?verdict ?url WHERE {
+  ?x dct:type code:record\/DocumentaryLayerAssessment .
+  ?x dct:references ?a .
+  ?x oa:hasTarget ?s .
+  ?x dct:temporal ?_p132 .
+  ?_p132 dct:identifier ?period .
+  ?_p133 oa:hasTarget ?x .
+  ?_p133 a oa:Annotation .
+  ?_p133 oa:hasBody ?_p134 .
+  ?_p134 skos:inScheme code:scheme\/DocumentaryLayer .
+  ?_p134 skos:notation ?layer .
+  ?x oa:hasBody ?_p135 .
+  ?_p135 skos:inScheme code:scheme\/AdmissibilityVerdict .
+  ?_p135 skos:notation ?verdict .
+  ?x dct:source ?url .
+  ?a prov:wasDerivedFrom ?_p136 .
+  ?_p136 dct:type code:record\/ConcordanceExportRow .
+  ?_p136 dct:isPartOf ?_p137 .
+  ?_p137 dct:identifier ?file .
+  ?a prov:wasDerivedFrom ?_p138 .
+  ?_p138 dct:type code:record\/ConcordanceExportRow .
+  ?_p138 dct:identifier ?row .
+  ?s dct:subject ?_p139 .
+  ?_p139 rdf:value ?lemma .
+  ?s dct:hasPart ?_p140 .
+  ?_p140 dct:type code:field\/RawSourceOffset .
+  ?_p140 rdf:value ?offset .
+}
