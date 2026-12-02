@@ -4,6 +4,10 @@ Research materials accompanying *From Morphological Generation to Historical Evi
 
 The framework uses OntoLex-Morph and related vocabularies to keep formal word generation, source-reported genealogy and documentary evidence distinct. The experiments examine 40 Italian lexical families in the MIDIA corpus, with AI-assisted documentary assessment and human-in-the-loop approval of review decisions.
 
+## Interactive research companion
+
+The [browser-based research companion](https://andreabellandi.github.io/evidence-aware-diachronic-morphology/) provides an RDF resource explorer, an editable SPARQL workbench, live replay of the 26 competency questions, and a guided constraint experiment. It uses immutable v1.0 public data and archived reference values; it does not expose the restricted integrated graph or re-run its full SHACL validation. [Website documentation and activation instructions](docs/COMPANION.md).
+
 ## Reproduce the results
 
 Clone this repository and run (Python 3.9 or later):

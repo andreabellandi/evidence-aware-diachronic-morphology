@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {createRequire} from "node:module";
+import {loadGraph,buildCoarse,candidates,evidence,neighbourhood,executeQuery,compareTask,evaluateLab} from "./companion-engine.mjs";
+const ox=createRequire(import.meta.url)("oxigraph"),root=new URL("./companion-data/",import.meta.url);
+const read=p=>readFile(new URL(p,root)),json=async p=>JSON.parse(await read(p));
+const [metadata,tasks,refs]=await Promise.all([json("release.json"),json("queries/tasks.json"),json("results/public_replay_answers.json")]);
+const {graph,hash,count}=await loadGraph(ox,await read("graphs/v30_query_projection.ttl"),metadata);
+assert.equal(count,10690);console.log("Verified frozen graph",hash);
+const coarse=await buildCoarse(ox,graph),index=candidates(graph);
+assert.equal(new Set(index.map(c=>c.family)).size,40);assert.equal(index.length,78);assert.equal(index.filter(c=>c.observed).length,57);
+const nav=index.find(c=>c.lemma==="navigazione");assert(nav);const ev=evidence(ox,graph,nav.iri);assert.equal(ev.reports.length,2);assert.equal(ev.positions.length,3);assert.equal(ev.aligns.length,3);assert(neighbourhood(ox,graph,nav.iri).edges.length>0);
+const outcomes=tasks.map(t=>compareTask(t,refs[t.id],executeQuery(graph,t.sparql),executeQuery(coarse,t.sparql)));
+console.table(outcomes.map(({id,qualified,coarse})=>({id,qualified,coarse})));
+assert.equal(outcomes.filter(x=>x.qualified==="MATCH").length,26);assert.equal(outcomes.filter(x=>x.coarse==="MATCH").length,8);assert.equal(outcomes.filter(x=>x.coarse==="NOT_SUPPORTED").length,18);
+assert.equal(evaluateLab(ox,graph,"baseline").violations,0);assert.equal(evaluateLab(ox,graph,"remove").violations,1);assert.equal(evaluateLab(ox,graph,"weak").violations,1);assert.equal(evaluateLab(ox,graph,"baseline").violations,0);console.log("All runtime smoke-test assertions passed.");

@@ -1,0 +1,737 @@
+@prefix a: <https://example.org/ontolex-morph-pilot/v26/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix e: <https://example.org/ontolex-morph-pilot/v25/> .
+@prefix n: <https://example.org/ontolex-morph-pilot/v29/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix v: <https://example.org/ontolex-morph-pilot/v27/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontolex-morph-pilot#AuditRecordShapeV8> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalTextId> ],
+        [ sh:in ( "CONFIRMED_POST_1947_SEGMENT" "EDITORIAL_LAYER_OR_DATE_REVIEW" "NOT_CLASSIFIED_IN_SHORT_KWIC" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#auditStatus> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#kwicSha256> ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#periodStartYear> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#periodEndYear> ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#includedInPeriod5Query> ],
+        [ sh:hasValue false ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#historicalWitnessVerified> ],
+        [ sh:in ( "RAW" "QUALIFIED" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#temporalQueryMode> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalExportFile> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalExportRowNumber> ],
+        [ sh:hasValue "5" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalPeriodCode> ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#DatedCorpusObservationAudit> .
+
+<https://example.org/ontolex-morph-pilot#CandidateShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#baseLexeme> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#generatedBy> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#outputString> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#validationStatus> ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#GeneratedCandidate> .
+
+<https://example.org/ontolex-morph-pilot#ConstitutionalArticleShapeV11> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#articleOrDispositionId> ],
+        [ sh:hasValue "GIU5_COSTITUZ00" ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceTextId> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceStartLine> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceStartChar> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceEndChar> ],
+        [ sh:in ( "ARTICLE" "DISPOSITION" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#articleKind> ] ;
+    sh:sparql [ sh:message "Constitutional source span has invalid char offsets or lacks a version block."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+              $this pilot:sourceStartChar ?s ; pilot:sourceEndChar ?e .
+              FILTER(?s >= ?e || NOT EXISTS { $this pilot:hasVersionBlock ?block })
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#ConstitutionalArticleOrDisposition> .
+
+<https://example.org/ontolex-morph-pilot#ConstitutionalVersionBlockShapeV11> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#belongsToArticle> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceVersionBlockId> ],
+        [ sh:in ( "UNLABELLED_UNDATED_SOURCE_TEXT" "UNTIL_2013_UNDEFINED_START" "FROM_2014_EXPLICIT" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#versionBlockStatus> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceStartChar> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceEndChar> ] ;
+    sh:sparql [ sh:message "Explicit 2014 block lacks the correct financial-year label or literal evidence."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+             $this pilot:versionBlockStatus "FROM_2014_EXPLICIT" .
+             FILTER NOT EXISTS {
+               $this pilot:financialYearApplicabilityFrom 2014 ; pilot:versionLabelVerbatim ?verbatim .
+             }
+           }
+        """ ],
+        [ sh:message "An unlabelled source block must not be assigned a verified start date."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+              $this pilot:versionBlockStatus "UNLABELLED_UNDATED_SOURCE_TEXT" ;
+                    pilot:financialYearApplicabilityFrom ?year .
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#SourceTextVersionBlock> .
+
+<https://example.org/ontolex-morph-pilot#CrossTextDigitizedShapeV12> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceTextSha256> ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceArchiveSha256> ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceTextId> ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#DigitizedSourceTextV12> .
+
+<https://example.org/ontolex-morph-pilot#CrossTextEditionShapeV12> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#editionYear> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path prov:wasDerivedFrom ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#DocumentedSourceEditionV12> .
+
+<https://example.org/ontolex-morph-pilot#CrossTextKWICShapeV12> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#inSourceWork> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalExportFile> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalExportRowNumber> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#kwicSha256> ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:hasValue "CONTEXT_BOTH" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceContextMatch> ],
+        [ sh:hasValue false ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#historicalWitnessVerified> ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#SourceKWICReviewV12> .
+
+<https://example.org/ontolex-morph-pilot#CrossTextSourceShapeV12> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalTextId> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#metadataDateLabel> ],
+        [ sh:in ( "EDITION_UNKNOWN" "ITALIAN_TRANSLATION_HISTORICAL_EDITION" "MODERN_EDITORIAL_EDITION_NOT_TEMPORAL_CONTRADICTION" "EDITION_WITHIN_CORPUS_PERIOD" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#dateInterpretationStatus> ],
+        [ sh:hasValue false ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#historicalTokenChronologyVerified> ],
+        [ sh:in ( "I" "II" "III" "IV" "V" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#periodCode> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#periodEndYear> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#hasDigitizedText> ] ;
+    sh:sparql [ sh:message "Unspecified edition must not be assigned a verified edition resource."@en ;
+            sh:select """
+   PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+   SELECT $this WHERE {
+      $this pilot:dateInterpretationStatus "EDITION_UNKNOWN" ; pilot:hasDocumentedEdition ?edition .
+   }
+  """ ],
+        [ sh:message "Source explicitly identifies Italian 1833 translation, not a 1799 Italian edition."@en ;
+            sh:select """
+   PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+   SELECT $this WHERE {
+     $this pilot:dateInterpretationStatus "ITALIAN_TRANSLATION_HISTORICAL_EDITION" .
+     FILTER NOT EXISTS {
+       $this pilot:originalWorkDateOnCard "1799" ;
+             pilot:directSourceEvidenceForItalianEdition ?evidence ;
+             pilot:hasDocumentedEdition ?edition .
+       ?edition pilot:editionYear 1833 .
+     }
+   }
+  """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#CorpusSourceWorkV12> .
+
+<https://example.org/ontolex-morph-pilot#DerivationRuleShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <http://www.w3.org/ns/lemon/morph#replacement> ] ;
+    sh:targetClass <http://www.w3.org/ns/lemon/morph#DerivationRule> .
+
+<https://example.org/ontolex-morph-pilot#HistoricalClaimShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:source ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#relationType> ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#HistoricalClaim> .
+
+<https://example.org/ontolex-morph-pilot#No2014BlockInsidePeriod5ShapeV11> a sh:NodeShape ;
+    sh:sparql [ sh:message "A KWIC resolved to a post-2013 financial-year version is being counted inside the 1841-1947 query."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+             $this pilot:includedInPeriod5Query true ;
+                   pilot:hasResolvedVersionBlock ?block .
+             ?block pilot:financialYearApplicabilityFrom ?year .
+             FILTER(?year > 1947)
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#VersionQualifiedCorpusOccurrence> .
+
+<https://example.org/ontolex-morph-pilot#NoPostPeriodInclusionShapeV8> a sh:NodeShape ;
+    sh:sparql [ sh:message "A documented post-period textual segment is being counted inside the 1841-1947 query."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+              $this pilot:includedInPeriod5Query true ;
+                    pilot:periodEndYear ?periodEnd ;
+                    pilot:amendmentLawYear ?lawYear .
+              FILTER(?lawYear > ?periodEnd)
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#DatedCorpusObservationAudit> .
+
+<https://example.org/ontolex-morph-pilot#PeriodCountRecordShapeV8> a sh:NodeShape ;
+    sh:property [ sh:in ( "1" "2" "3" "4" "5" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#periodCode> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#currentQueryCount> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#rawExportCount> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#confirmedPostPeriodExclusions> ],
+        [ sh:in ( "RAW" "QUALIFIED" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#temporalQueryMode> ] ;
+    sh:sparql [ sh:message "Count violates the before/after selection arithmetic or is negative."@en ;
+            sh:select """
+          PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+          SELECT $this WHERE {
+             $this pilot:currentQueryCount ?current ;
+                   pilot:rawExportCount ?raw ;
+                   pilot:confirmedPostPeriodExclusions ?excluded ;
+                   pilot:temporalQueryMode ?mode .
+             FILTER(
+               ?current < 0 || ?raw < 0 || ?excluded < 0 ||
+               ?current > ?raw || ?excluded > ?raw ||
+               (?mode = "RAW" && ?current != ?raw) ||
+               (?mode = "QUALIFIED" && ?current != (?raw - ?excluded))
+             )
+          }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#PeriodCountRecord> .
+
+<https://example.org/ontolex-morph-pilot#PostPeriodProvenanceShapeV8> a sh:NodeShape ;
+    sh:sparql [ sh:message "Confirmed post-period segment lacks complete legal-source, marker or version provenance."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           PREFIX dct: <http://purl.org/dc/terms/>
+           PREFIX prov: <http://www.w3.org/ns/prov#>
+           SELECT $this WHERE {
+             $this pilot:auditStatus "CONFIRMED_POST_1947_SEGMENT" .
+             FILTER NOT EXISTS {
+               $this pilot:amendmentLawYear ?year ;
+                     pilot:triggeredMarker ?marker ;
+                     pilot:referentTextVersion ?version ;
+                     dct:source ?src ;
+                     prov:wasDerivedFrom ?src .
+               ?version a pilot:SourceTextAmendmentVersion ;
+                        pilot:amendmentLawYear ?year .
+             }
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#DatedCorpusObservationAudit> .
+
+<https://example.org/ontolex-morph-pilot#PostPeriodWitnessMustNotBeCountedV11> a sh:NodeShape ;
+    sh:sparql [ sh:message "Source-confirmed post-period observation is included inside the historical query."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+              $this pilot:documentVersionCertainty "SOURCE_CONFIRMED_POST_PERIOD" ;
+                    pilot:includedInPeriod5Query true .
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#VersionQualifiedCorpusOccurrence> .
+
+<https://example.org/ontolex-morph-pilot#RegexReplacementShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <http://www.w3.org/ns/lemon/morph#source> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <http://www.w3.org/ns/lemon/morph#target> ] ;
+    sh:targetClass <http://www.w3.org/ns/lemon/morph#RegexReplacement> .
+
+<https://example.org/ontolex-morph-pilot#SourceAttributionShapeV15> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#forLemma> ],
+        [ sh:in ( "DERIVATION_ITALIAN" "DIRECT_LATIN_ETYMON" "COMPARANDUM" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#relationRole> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#claimScope> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path prov:wasDerivedFrom ] ;
+    sh:sparql [ sh:message "A comparandum cannot be described as a source-reported genealogical link" ;
+            sh:select """PREFIX p: <https://example.org/ontolex-morph-pilot#>
+SELECT $this WHERE { $this p:relationRole 'COMPARANDUM'; p:explicitGenealogyReported true . }""" ],
+        [ sh:message "The French comparison of programmazione must be restricted to sense 2a" ;
+            sh:select """PREFIX p: <https://example.org/ontolex-morph-pilot#>
+SELECT $this WHERE { $this p:forLemma 'programmazione'; p:sourceName 'DeMauro'; p:relationRole 'COMPARANDUM' ; p:claimScope ?scope . FILTER(?scope != 'SENSE_2A') }""" ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#SourceReportedAtomicRelation> .
+
+<https://example.org/ontolex-morph-pilot#SourceComparisonShapeV15> a sh:NodeShape ;
+    sh:property [ sh:in ( "EXPLICIT_SAME_ITALIAN_DERIVATION" "EXPLICIT_DIFFERENT_SOURCE_PATH" "INCOMPARABLE_COMPARANDUM_ONLY" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#comparisonOutcome> ],
+        [ sh:hasValue false ;
+            sh:path <https://example.org/ontolex-morph-pilot#isHistoricalGold> ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#SourceContrastAssessment> .
+
+<https://example.org/ontolex-morph-pilot#VersionQualifiedKWICShapeV11> a sh:NodeShape ;
+    sh:property [ sh:hasValue "GIU5_COSTITUZ00" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalTextId> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalExportFile> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#originalExportRowNumber> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#qualifiesAuditRecord> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#sourceMetadataCard> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#attestsLemma> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#kwicSha256> ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#includedInPeriod5Query> ],
+        [ sh:maxCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#hasResolvedArticle> ],
+        [ sh:maxCount 1 ;
+            sh:path <https://example.org/ontolex-morph-pilot#hasResolvedVersionBlock> ] ;
+    sh:sparql [ sh:message "Ambiguous version must not be asserted as an exact resolved version."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+              $this pilot:alignmentStatus "AMBIGUOUS_VERSION" ; pilot:hasResolvedVersionBlock ?block .
+           }
+        """ ],
+        [ sh:message "Occurrence selection disagrees with the linked original audit record."@en ;
+            sh:select """
+           PREFIX pilot: <https://example.org/ontolex-morph-pilot#>
+           SELECT $this WHERE {
+              $this pilot:includedInPeriod5Query ?here ; pilot:qualifiesAuditRecord ?a .
+              ?a pilot:includedInPeriod5Query ?there .
+              FILTER(?here != ?there)
+           }
+        """ ] ;
+    sh:targetClass <https://example.org/ontolex-morph-pilot#VersionQualifiedCorpusOccurrence> .
+
+v:AlignmentShape a sh:NodeShape ;
+    sh:property [ sh:class e:Candidate ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:candidate ],
+        [ sh:class e:SurfaceMatch ;
+            sh:minCount 1 ;
+            sh:path a:possibleSurfaceMatch ],
+        [ sh:class e:SurfaceMatch ;
+            sh:maxCount 1 ;
+            sh:path a:uniqueBilateralMatch ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:exportSha256 ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:fieldsSha256 ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path a:row ],
+        [ sh:in ( "UNIQUE_BILATERAL" "UNIQUE_WEAK" "AMBIGUOUS" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:status ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:strongBilateral ],
+        [ sh:in ( "NO_EXCLUSION_FOUND_NOT_VALIDATED" "MIXED_TOP_CANDIDATES" "ALL_TOP_CANDIDATES_REFERENCE_1947" "ABSTAIN_WEAK_OR_UNLINKED" "ALL_TOP_CANDIDATES_EXCLUDED" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:verdict ] ;
+    sh:sparql [ sh:message "Verified unique match must be one of the possible positions, and only unique bilateral alignment licenses it." ;
+            sh:select """
+ PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+ SELECT $this WHERE { $this a:status ?status ; a:strongBilateral ?strong .
+ FILTER((?status="UNIQUE_BILATERAL" && (!?strong || NOT EXISTS {$this a:uniqueBilateralMatch ?u ; a:possibleSurfaceMatch ?u})) || (?status!="UNIQUE_BILATERAL" && EXISTS {$this a:uniqueBilateralMatch ?u}) || (?status="UNIQUE_WEAK" && ?strong)) }
+ """ ],
+        [ sh:message "An alignment cannot assert that all positions are excluded unless all candidates are excluded and the context is strong." ;
+            sh:select """
+ PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+ PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
+ SELECT $this WHERE { $this a:verdict "ALL_TOP_CANDIDATES_EXCLUDED" ; a:strongBilateral ?strong .
+ FILTER(!?strong || EXISTS {$this a:possibleSurfaceMatch ?p . FILTER NOT EXISTS {?p e:excludedPeriodV true}}) }
+ """ ],
+        [ sh:message "A concordance must not link to a surface position of a different candidate." ;
+            sh:select """
+ PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+ PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
+ SELECT $this WHERE { $this a:candidate ?c ; a:possibleSurfaceMatch ?p . FILTER NOT EXISTS {?p e:candidate ?c} }
+ """ ] ;
+    sh:targetClass a:ConcordanceAlignment .
+
+v:AuditShape a sh:NodeShape ;
+    sh:property [ sh:class e:Candidate ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:candidate ],
+        [ sh:in ( "ITALIAN_ONLY_REPORTED" "EXTERNAL_ONLY_REPORTED" "ALTERNATIVE_ORIGIN_CLASSES" "NO_EXPLICIT_ORIGIN" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:originReportProfile ],
+        [ sh:hasValue false ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:isHistoricalGold ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path v:exportRows ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:formalRuleMatch ],
+        [ sh:class <http://www.w3.org/ns/lemon/morph#DerivationRule> ;
+            sh:maxCount 1 ;
+            sh:path v:matchesRule ],
+        [ sh:class v:SourceReport ;
+            sh:path v:hasReport ],
+        [ sh:in ( "TWO_EDITORIAL_SOURCES" "ONE_SOURCE_RECHECKED" "SECOND_NOT_VERIFIED" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:sourceCoverage ] ;
+    sh:sparql [ sh:message "Formal match must be connected to an actual rule and must not be assigned to an unmatched candidate." ;
+            sh:select """
+ PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+ SELECT $this WHERE { $this v:formalRuleMatch ?m . FILTER((?m = true && NOT EXISTS {$this v:matchesRule ?rule}) || (?m = false && EXISTS {$this v:matchesRule ?rule})) }
+ """ ],
+        [ sh:message "Two-source coverage must have two distinct editorial sources; other coverage states must not claim two." ;
+            sh:select """
+ PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+ SELECT $this WHERE { $this v:sourceCoverage ?coverage .
+ BIND(EXISTS {$this v:hasReport ?r1, ?r2 . ?r1 v:sourceName ?s1 . ?r2 v:sourceName ?s2 . FILTER(?s1 != ?s2)} AS ?two)
+ FILTER((?coverage = "TWO_EDITORIAL_SOURCES" && !?two) || (?coverage != "TWO_EDITORIAL_SOURCES" && ?two)) }
+ """ ],
+        [ sh:message "Profile of reported origin classes disagrees with linked source reports." ;
+            sh:select """
+ PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+ SELECT $this WHERE { $this v:originReportProfile ?p .
+ BIND(EXISTS {$this v:hasReport ?r . ?r v:originClass "ITALIAN"} AS ?i)
+ BIND(EXISTS {$this v:hasReport ?r . ?r v:originClass "EXTERNAL"} AS ?e)
+ FILTER((?p = "ITALIAN_ONLY_REPORTED" && (!?i || ?e)) || (?p = "EXTERNAL_ONLY_REPORTED" && (?i || !?e)) || (?p = "ALTERNATIVE_ORIGIN_CLASSES" && (!?i || !?e)) || (?p = "NO_EXPLICIT_ORIGIN" && (?i || ?e))) }
+ """ ] ;
+    sh:targetClass v:ObservedTargetAudit .
+
+v:CandidateShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:lemma ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:formallyGenerated ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path e:family ] ;
+    sh:targetClass e:Candidate .
+
+v:DocumentShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:textId ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:memberHash ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:in ( "I" "II" "III" "IV" "V" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:period ] ;
+    sh:targetClass e:Document .
+
+v:ReadingShape a sh:NodeShape ;
+    sh:property [ sh:in ( "ITALIAN_DERIVATION" "EXTERNAL_ETYM" "COMPARANDUM_ONLY" "NO_EXPLICIT_ETYMOLOGY" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:role ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:scope ],
+        [ sh:hasValue false ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path a:isHistoricalGold ] ;
+    sh:targetClass a:SourceReading ;
+    sh:xone ( [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:nodeKind sh:IRI ;
+                        sh:path dct:source ],
+                    [ sh:class e:Candidate ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path a:candidate ],
+                    [ sh:maxCount 0 ;
+                        sh:path prov:wasDerivedFrom ] ] [ sh:property [ sh:class a:SourceReading ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path prov:wasDerivedFrom ],
+                    [ sh:maxCount 0 ;
+                        sh:path dct:source ],
+                    [ sh:hasValue "COMPARANDUM_ONLY" ;
+                        sh:path a:role ] ] ) .
+
+v:ReportShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dct:source ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:sourceName ],
+        [ sh:in ( "ITALIAN_DERIVATION" "EXTERNAL_ETYM" "COMPARANDUM_ONLY" "NO_EXPLICIT_ETYMOLOGY" "LEXICAL_RECORD_ONLY" "SENSE_CALQUE" "SENSE_INFLUENCE" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:role ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:scope ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:verification ],
+        [ sh:in ( "ITALIAN" "EXTERNAL" ) ;
+            sh:maxCount 1 ;
+            sh:path v:originClass ],
+        [ sh:hasValue false ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path v:isHistoricalGold ] ;
+    sh:sparql [ sh:message "Only an explicit derivation or etymon may license a reported origin class." ;
+            sh:select """
+ PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+ SELECT $this WHERE { $this v:role ?role . OPTIONAL {$this v:originClass ?c}
+ FILTER((?role="ITALIAN_DERIVATION" && (!BOUND(?c) || ?c!="ITALIAN")) || (?role="EXTERNAL_ETYM" && (!BOUND(?c) || ?c!="EXTERNAL")) || (?role NOT IN ("ITALIAN_DERIVATION", "EXTERNAL_ETYM") && BOUND(?c))) }
+ """ ] ;
+    sh:targetClass v:SourceReport .
+
+v:SurfaceShape a sh:NodeShape ;
+    sh:property [ sh:class e:Candidate ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:candidate ],
+        [ sh:class e:Document ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:document ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path e:offset ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:contextHash ;
+            sh:pattern "^[a-f0-9]{64}$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:surface ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:excludedPeriodV ],
+        [ sh:in ( "EXCLUDE_1999_ATTESTED_WORDING" "EXCLUDE_2001_ATTESTED_WORDING" "EXCLUDE_2014_VERSION" "NOT_EXCLUDED_UNDATED" "OTHER_TEXT_NOT_VERSION_AUDITED" "REFERENCE_1947_WORDING" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path e:temporalStatus ] ;
+    sh:sparql [ sh:message "Exclusion flag disagrees with temporal status or exclusion lacks a period-V document." ;
+            sh:select """
+ PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
+ SELECT $this WHERE { $this e:excludedPeriodV ?flag ; e:temporalStatus ?status ; e:document ?doc .
+ FILTER((?flag != STRSTARTS(STR(?status), "EXCLUDE_")) || (?flag = true && NOT EXISTS {?doc e:period "V"})) }
+ """ ] ;
+    sh:targetClass e:SurfaceMatch .
+
+n:AssessmentShape a sh:NodeShape ;
+    sh:property [ sh:class e:SurfaceMatch ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:surfaceMatch ],
+        [ sh:class a:ConcordanceAlignment ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:alignment ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:period ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:periodStart ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:periodEnd ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:documentaryLayer ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path n:verdict ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dct:source ] ;
+    sh:sparql [ sh:message "Assessment must link to the uniquely aligned surface and a compatible period." ;
+            sh:select """
+PREFIX n: <https://example.org/ontolex-morph-pilot/v29/>
+PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
+SELECT $this WHERE { $this n:alignment ?a ; n:surfaceMatch ?s ; n:period ?p ; n:periodStart ?start ; n:periodEnd ?end . FILTER(?start > ?end || NOT EXISTS {?a a:uniqueBilateralMatch ?s . ?s e:document/e:period ?p}) }
+""" ] ;
+    sh:targetClass n:DocumentaryAssessment .
+
+n:ScopedReportShape a sh:NodeShape ;
+    sh:sparql [ sh:message "A sense-specific calque/influence requires explicit sense scope, related lexical form and language, and cannot carry a lemma origin class." ;
+            sh:select """
+PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+SELECT $this WHERE { $this v:role ?role . FILTER(?role IN ("SENSE_CALQUE","SENSE_INFLUENCE")) FILTER ( EXISTS {$this v:originClass ?c} || NOT EXISTS {$this v:scope ?scope . FILTER(REGEX(STR(?scope), "^sense(s)? [0-9]"))} || NOT EXISTS {$this v:relatedLexeme ?rel} || NOT EXISTS {$this v:language ?lang}) }
+""" ] ;
+    sh:targetClass v:SourceReport .
+
