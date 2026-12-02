@@ -1,0 +1,44 @@
+# Evidence-aware diachronic morphology
+
+Research materials accompanying *From Morphological Generation to Historical Evidence: A Linguistic Linked Data Framework for Diachronic Morphology*.
+
+The framework uses OntoLex-Morph and related vocabularies to keep formal word generation, source-reported genealogy and documentary evidence distinct. The experiments examine 40 Italian lexical families in the MIDIA corpus, with AI-assisted documentary assessment and human-in-the-loop approval of review decisions.
+
+## Reproduce the results
+
+Clone this repository and run (Python 3.9 or later):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/reproduce.py
+```
+
+The script recomputes SQL reference answers and runs all 26 SPARQL queries on the public RDF projection. It also checks the origin profiles, chronological exclusions and sensitivity analyses. Results are written to `results/`. See [reproduction details](docs/REPRODUCTION.md).
+
+## Main results
+
+| Indicator | Result |
+| --- | ---: |
+| Attested rule-matching types with a reported external origin | 29/53 |
+| Corroborated exclusions from the selected period-V concordances | 39 |
+| Query answers matching the reference | 26/26 |
+| SHACL outcomes as expected on the complete v30 snapshot | 7/7 |
+
+## Contents
+
+| Directory | Contents |
+| --- | --- |
+| `data/` | Derived documentary evidence tables and review decisions |
+| `graphs/` | Text-minimized RDF query projection |
+| `queries/` | SPARQL queries and SQL reference definitions |
+| `shapes/` | SHACL constraints for the complete research graph |
+| `scripts/` | Public reproduction script |
+| `results/` | Archived and reproduced experimental results |
+| `validation/` | Original SHACL reports and checksum verification |
+| `reproduction/` | Validator for the restricted, complete v30 snapshot |
+
+The public projection reproduces the query results; it is **not** the complete validated graph. The original source texts, concordance contexts and internal review notes are not redistributed. The source interpretations are not an independent philological gold standard. See [data provenance and rights](docs/DATA.md).
+
+Scientific snapshot: **v30**. Public package: **v1.0-rc1**. See [release metadata](release.json) for graph fingerprints.

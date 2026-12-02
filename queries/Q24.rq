@@ -1,0 +1,5 @@
+PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
+PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?lemma ?file ?row ?exportHash ?fieldsHash ?doc ?memberHash ?offset ?contextHash WHERE {?a a a:ConcordanceAlignment; a:file "data_zione.csv"; a:row 2275; a:file ?file; a:row ?row; a:exportSha256 ?exportHash; a:fieldsSha256 ?fieldsHash; a:candidate/e:lemma ?lemma; a:uniqueBilateralMatch ?s. ?s e:offset ?offset; e:contextHash ?contextHash; e:document ?d. ?d e:textId ?doc; e:memberHash ?memberHash}

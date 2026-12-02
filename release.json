@@ -1,0 +1,13 @@
+{
+  "release": "v1.0-rc1",
+  "scientific_snapshot": "v30",
+  "full_graph_triples": 50124,
+  "full_graph_sha256": "e1f70cc9176c764f3c0d0af516a0a00d8baf9d5dad1bc73951df5e420cf1846e",
+  "public_projection_triples": 10690,
+  "public_projection_sha256": "92378d916d7ec0ba5cc2b41be3cea5ff321ed7c8de8c730c30acb829598f93d3",
+  "original_shacl_expected_outcomes": 13,
+  "final_shacl_expected_outcomes": 7,
+  "final_shacl_scope": "Exact restricted v30 graph, not the public query projection",
+  "source_review_scope": "AI-assisted documentary assessment; author accepted proposals; item-level human source verification not attested",
+  "public_status": "Public query-replay package; no DOI assigned. Full graph restricted."
+}

@@ -1,0 +1,5 @@
+PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
+PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
+PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?source ?related ?language ?scope ?url WHERE {?a a v:ObservedTargetAudit; v:targetLemma "trattamento"; v:hasReport ?r. ?r v:role "COMPARANDUM_ONLY"; v:sourceName ?source; v:relatedLexeme ?related; v:language ?language; v:scope ?scope; dct:source ?url}

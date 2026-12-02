@@ -1,0 +1,19 @@
+review_id,report_id,operation,field
+L002,https://example.org/ontolex-morph-pilot/v27/report/F001/ordinamento/2,UPDATE_FIELD,dating_as_reported
+L003,https://example.org/ontolex-morph-pilot/v27/report/F001/ordinazione/1,UPDATE_FIELD,scope
+L003,https://example.org/ontolex-morph-pilot/v27/report/F001/ordinazione/1,UPDATE_FIELD,note
+L010,https://example.org/ontolex-morph-pilot/v27/report/F003/regolamento/2,UPDATE_FIELD,note
+L010,https://example.org/ontolex-morph-pilot/v27/report/F003/regolamento/2,UPDATE_FIELD,related_lexeme
+L010,https://example.org/ontolex-morph-pilot/v30/report/L010/1,ADD_REPORT,role / scope / related form
+L015,https://example.org/ontolex-morph-pilot/v30/report/L015/1,ADD_REPORT,role / scope / related form
+L016,https://example.org/ontolex-morph-pilot/v30/report/L016/1,ADD_REPORT,role / scope / related form
+L016,https://example.org/ontolex-morph-pilot/v30/report/L016/2,ADD_REPORT,role / scope / related form
+L020,https://example.org/ontolex-morph-pilot/v27/report/F006/insegnamento/2,UPDATE_FIELD,dating_as_reported
+L022,https://example.org/ontolex-morph-pilot/v27/report/F007/pagamento/2,UPDATE_FIELD,related_lexeme
+L022,https://example.org/ontolex-morph-pilot/v27/report/F007/pagamento/2,UPDATE_FIELD,language
+L022,https://example.org/ontolex-morph-pilot/v30/report/L022/1,ADD_REPORT,role / scope / related form
+L024,https://example.org/ontolex-morph-pilot/v30/report/L024/1,ADD_REPORT,role / scope / related form
+L029,https://example.org/ontolex-morph-pilot/v30/report/L029/1,ADD_REPORT,role / scope / related form
+L050,https://example.org/ontolex-morph-pilot/v30/report/L050/1,ADD_REPORT,role / scope / related form
+L089,https://example.org/ontolex-morph-pilot/v27/report/F035/rappresentamento/1,UPDATE_FIELD,dating_as_reported
+L089,https://example.org/ontolex-morph-pilot/v27/report/F035/rappresentamento/1,UPDATE_FIELD,note

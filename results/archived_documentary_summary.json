@@ -1,0 +1,62 @@
+{
+  "scope": "Post-hoc documentary cross-check, not an independent philological annotation or renewed corpus-wide audit.",
+  "constitution": {
+    "raw_positions_period_V_eight_texts": 238,
+    "version_qualified_exclusions": 47,
+    "archived_1999_2001_text_marker_positions": 37,
+    "additional_text_anchors_positions": 7,
+    "amendment_wording_supported_positions": 44,
+    "unchanged_art97_version_only_positions": 3,
+    "marker_only_upper_bound": 201,
+    "expanded_wording_upper_bound": 194,
+    "version_witness_upper_bound": 191,
+    "raw_constitution_rows": 137,
+    "corroborated_exclusions": 39,
+    "archived_marker_only_rows": 34,
+    "additional_wording_supported_rows": 5,
+    "after_additional_checks": 39,
+    "strict_archived_marker_only_export_upper_bound": 3260,
+    "expanded_export_upper_bound": 3255
+  },
+  "bichat": {
+    "surface_matches": 88,
+    "bracketed_spans": 23,
+    "bracketed_target_matches": 1,
+    "classificazione_raw": 7,
+    "classificazione_remaining_upper_bound": 6,
+    "all_target_matches_remaining_upper_bound": 87,
+    "aligned_row": 44233,
+    "offset": 84637,
+    "strong_context": [
+      8,
+      9
+    ]
+  },
+  "sources": {
+    "frozen_reports": 115,
+    "new_scoped_reports": 2,
+    "extended_reports": 117,
+    "ai_rechecked_records_including_new": 17,
+    "author_review_completed": 0,
+    "generated_reported_external": 29,
+    "profiles_unchanged": true
+  },
+  "queries": {
+    "frozen_tasks_rechecked": 24,
+    "new_post_hoc_tasks": 2,
+    "qualified_matches": 26,
+    "coarse_matches_supported": 8,
+    "coarse_unsupported": 18,
+    "new_integrated_triples": 48243,
+    "local_constraint_checks": 3,
+    "standard_SHACL_v29": "NOT_RUN; engine unavailable locally. Original v27 13-case reports remain valid for original hashes only."
+  },
+  "input_hashes": {
+    "occurrences.csv": "b2a3745e954b7799a749d709d63923b333025ae04f7d598534089a66e1284589",
+    "source_audit_57.csv": "761aae9fbcca03670fc4554eba3cb51c2b147b84b409a17e5c8569b8d16db7bf",
+    "v27_all_shapes.ttl": "ec5525a198c9041dc2eab71c8cefc5b4b609cc30118e2b4661c3b7f3bc34f8c0",
+    "source_report_ledger.csv": "de2c025249be25c5a3a507f8cf7d7866304287f13e56fd78cfdac83e550488dd",
+    "kwic_to_surface_alignment_337.csv": "0d4f7054d83e1ee584ccb2afb8d5037ed3c4a027e81e026eb22a00cd257c0970",
+    "v27_integrated_normalized.ttl": "2e683f90b467b0dcc291c7d61d6d3c7aa48948738d647ba0f7959829770a0885"
+  }
+}

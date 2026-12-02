@@ -1,0 +1,1 @@
+PREFIX v: <https://example.org/ontolex-morph-pilot/v27/> PREFIX dct: <http://purl.org/dc/terms/> SELECT ?lemma ?role ?scope ?related ?lang ?url WHERE {?audit v:targetLemma ?lemma; v:hasReport ?r. ?r v:role ?role; v:scope ?scope; v:relatedLexeme ?related; v:language ?lang; dct:source ?url. FILTER(?role IN ("SENSE_CALQUE","SENSE_INFLUENCE"))}
