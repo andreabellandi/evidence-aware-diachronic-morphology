@@ -17,6 +17,6 @@ npm install --no-save --ignore-scripts oxigraph@0.5.11
 node docs/companion-smoke-test.mjs
 ```
 
-For offline hosting, place the package's web.js and web_bg.wasm in docs/vendor/oxigraph/ (with its license). The worker tries local assets first, then pinned CDN URLs. The Node smoke test checks actual graph bytes, candidate navigation, the 26 queries and baseline/mutated laboratory cases. A network-enabled browser test remains necessary before final archival release.
+For offline hosting, place the package's web.js and web_bg.wasm in docs/vendor/oxigraph/ (with its license). The worker tries local assets first, then pinned CDN URLs. The Node smoke test checks actual graph bytes, candidate navigation, the 26 queries and baseline/mutated laboratory cases. The GitHub Actions workflow runs the Node smoke test and a real headless Chromium test with locally installed, pinned WebAssembly assets. From a network-enabled checkout the browser test can also be executed with `npm install --no-save --ignore-scripts oxigraph@0.5.11 playwright@1.51.1`, `npx playwright install chromium`, then `node docs/companion-browser-test.mjs`. The test's local vendor copies are not part of the archived graph.
 
 The restricted integrated graph and detailed reports are not published. See [validation](../mapping/native/VALIDATION.md) and [rights](DATA.md).

@@ -26,6 +26,9 @@ The restricted integrated graph (214,649 triples) is not distributed. Its 153 gl
 
 ## Reproduce
 
+[![Public validation](https://github.com/andreabellandi/evidence-aware-diachronic-morphology/actions/workflows/validate-public.yml/badge.svg)](https://github.com/andreabellandi/evidence-aware-diachronic-morphology/actions/workflows/validate-public.yml)
+
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

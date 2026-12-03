@@ -1,0 +1,41 @@
+name: Validate public v1.0 package
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/preflight.py
+      - run: python -u scripts/reproduce.py
+      - run: python -u scripts/validate_public.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-validation
+          path: results/generated/
+          if-no-files-found: warn
+  companion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm install --no-save --ignore-scripts oxigraph@0.5.11 playwright@1.51.1
+      - run: node docs/companion-smoke-test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node docs/companion-browser-test.mjs

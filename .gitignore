@@ -226,3 +226,7 @@ __marimo__/
 results/generated/
 node_modules/
 .venv/
+
+# Temporary browser-test dependency files
+/docs/vendor/oxigraph/
+/package-lock.json
