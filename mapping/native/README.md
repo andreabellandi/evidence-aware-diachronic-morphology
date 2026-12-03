@@ -1,7 +1,3 @@
-# Native standards-only v1.0 replacement material
+# Native benchmark and manuscript examples
 
-This directory is a transient validation staging area, not another dataset release. The 26 queries use only standard predicates and class identifiers, and run directly against `../generated/standards-v30.ttl`; the reduced graph retains only the original ablation's information through the new standard patterns. `pattern-regression.json` records actual direct pattern evaluation (not an independent SPARQL engine). To run the independent RDFLib check from the repository root: `pip install -r requirements.txt` then `python mapping/native/verify.py`. The archived release is not switched until this check and the revised validation gate pass. No new release number is assigned.
-
-## Independent validation completed
-
-See [VALIDATION.md](VALIDATION.md) for the author-executed results, exact scope and limitations. The queries have been corrected to use absolute code IRIs. The v1.0 tag remains unchanged while public materials are consolidated.
+This directory contains identical copies of the v1.0 native queries, reduced graph and public SHACL shapes, for the manuscript's links. The canonical files are in the root graphs/, queries/ and shapes/ directories. Run `python scripts/reproduce.py` and `python scripts/validate_public.py` from the repository root after installing requirements.txt. See [VALIDATION.md](VALIDATION.md) for the actual validation scope and [paper-examples](paper-examples/) for the numbered statements in Listings 1–3. No new domain vocabulary is introduced.

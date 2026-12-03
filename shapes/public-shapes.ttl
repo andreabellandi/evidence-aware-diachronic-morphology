@@ -1,0 +1,25 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/> .
+@prefix test: <urn:morph-dsh:validation:> .
+
+# Public projection only, not a replacement for all inherited integral shapes.
+test:RuleShape a sh:NodeShape ; sh:targetClass morph:DerivationRule ;
+ sh:property [ sh:path morph:replacement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class morph:RegexReplacement ] .
+test:ReplacementShape a sh:NodeShape ; sh:targetObjectsOf morph:replacement ;
+ sh:property [ sh:path morph:sourceRegex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path morph:targetRegex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+test:ReviewShape a sh:NodeShape ;
+ sh:target [ a sh:SPARQLTarget ; sh:select """SELECT ?this WHERE { ?this <http://purl.org/dc/terms/type> <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReviewDecision> }""" ] ;
+ sh:class prov:Entity ;
+ sh:property [ sh:path ( prov:wasGeneratedBy dct:description ) ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path dct:date ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+ sh:property [ sh:path dct:subject ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path ( [ sh:inversePath oa:hasTarget ] oa:hasBody ) ; sh:qualifiedValueShape [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/HumanSourceVerification> ] ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:hasValue <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/value/HumanSourceVerification/NOT_ATTESTED> ] ;
+ sh:property [ sh:path ( [ sh:inversePath oa:hasTarget ] oa:hasBody ) ; sh:qualifiedValueShape [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReviewOutcome> ] ; sh:in ( <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/value/ReviewOutcome/ACCEPTED_AI_CONFIRMATION> <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/value/ReviewOutcome/ACCEPTED_AI_CORRECTION> ) ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .

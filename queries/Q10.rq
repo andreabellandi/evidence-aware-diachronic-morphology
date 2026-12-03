@@ -1,5 +1,45 @@
-PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
-PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
-PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dct: <http://purl.org/dc/terms/>
-SELECT ?source ?related ?language ?scope ?url WHERE {?a a v:ObservedTargetAudit; v:targetLemma "trattamento"; v:hasReport ?r. ?r v:role "COMPARANDUM_ONLY"; v:sourceName ?source; v:relatedLexeme ?related; v:language ?language; v:scope ?scope; dct:source ?url}
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX morph: <http://www.w3.org/ns/lemon/morph#>
+PREFIX frac: <http://www.w3.org/ns/lemon/frac#>
+PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?source ?related ?language ?scope ?url WHERE {
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
+  ?a dct:subject ?_p32 .
+  ?_p32 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
+  ?_p32 rdf:value "trattamento" .
+  ?a dct:hasPart ?_p33 .
+  ?_p33 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
+  ?_p33 prov:hadMember ?r .
+  ?_p34 oa:hasTarget ?r .
+  ?_p34 a oa:Annotation .
+  ?_p34 oa:hasBody ?_p35 .
+  ?_p35 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportRole> .
+  ?_p35 skos:notation "COMPARANDUM_ONLY" .
+  ?r dct:source ?_p36 .
+  ?_p36 dct:isPartOf ?_p37 .
+  ?_p37 dct:title ?source .
+  ?r dct:hasPart ?_p38 .
+  ?_p38 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
+  ?_p38 rdf:value ?related .
+  ?r dct:hasPart ?_p39 .
+  ?_p39 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
+  ?_p39 dc:language ?language .
+  ?r dct:hasPart ?_p40 .
+  ?_p40 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/ReportedScope> .
+  ?_p40 rdf:value ?scope .
+  ?r dct:source ?url .
+}

@@ -1,5 +1,60 @@
-PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
-PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
-PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dct: <http://purl.org/dc/terms/>
-SELECT ?lemma ?file ?row ?exportHash ?fieldsHash ?doc ?memberHash ?offset ?contextHash WHERE {?a a a:ConcordanceAlignment; a:file "data_zione.csv"; a:row 2275; a:file ?file; a:row ?row; a:exportSha256 ?exportHash; a:fieldsSha256 ?fieldsHash; a:candidate/e:lemma ?lemma; a:uniqueBilateralMatch ?s. ?s e:offset ?offset; e:contextHash ?contextHash; e:document ?d. ?d e:textId ?doc; e:memberHash ?memberHash}
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX morph: <http://www.w3.org/ns/lemon/morph#>
+PREFIX frac: <http://www.w3.org/ns/lemon/frac#>
+PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?lemma ?file ?row ?exportHash ?fieldsHash ?doc ?memberHash ?offset ?contextHash WHERE {
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceAlignment> .
+  ?a prov:wasDerivedFrom ?_p109 .
+  ?_p109 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
+  ?_p109 dct:isPartOf ?_p110 .
+  ?_p110 dct:identifier "data_zione.csv" .
+  ?a prov:wasDerivedFrom ?_p111 .
+  ?_p111 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
+  ?_p111 dct:identifier "2275"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  ?a prov:wasDerivedFrom ?_p112 .
+  ?_p112 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
+  ?_p112 dct:isPartOf ?_p113 .
+  ?_p113 dct:identifier ?file .
+  ?a prov:wasDerivedFrom ?_p114 .
+  ?_p114 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
+  ?_p114 dct:identifier ?row .
+  ?a prov:wasDerivedFrom ?_p115 .
+  ?_p115 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
+  ?_p115 dct:isPartOf ?_p116 .
+  ?_p116 spdx:checksum ?_p117 .
+  ?_p117 spdx:checksumValue ?exportHash .
+  ?a prov:wasDerivedFrom ?_p118 .
+  ?_p118 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
+  ?_p118 dct:hasPart ?_p119 .
+  ?_p119 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/NormalizedFieldsSHA256> .
+  ?_p119 spdx:checksumValue ?fieldsHash .
+  ?a dct:hasPart ?_p120 .
+  ?_p120 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/UniqueBilateralSelection> .
+  ?_p120 prov:hadMember ?s .
+  ?a dct:subject ?_p121 .
+  ?_p121 rdf:value ?lemma .
+  ?s dct:hasPart ?_p122 .
+  ?_p122 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/RawSourceOffset> .
+  ?_p122 rdf:value ?offset .
+  ?s dct:hasPart ?_p123 .
+  ?_p123 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/ContextSHA256> .
+  ?_p123 spdx:checksumValue ?contextHash .
+  ?s oa:hasSource ?d .
+  ?d dct:identifier ?doc .
+  ?d spdx:checksum ?_p124 .
+  ?_p124 spdx:checksumValue ?memberHash .
+}

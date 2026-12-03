@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Reproduction outputs, not release inputs
+results/generated/
+node_modules/
+.venv/

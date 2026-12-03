@@ -1,0 +1,31 @@
+{
+  "scope": "Author-executed public pySHACL regression",
+  "cases": [
+    {
+      "id": "baseline",
+      "conforms": true,
+      "violations": 0
+    },
+    {
+      "id": "missing_review_method",
+      "conforms": false,
+      "violations": 1
+    },
+    {
+      "id": "false_human_verification",
+      "conforms": false,
+      "violations": 2
+    },
+    {
+      "id": "missing_rule_replacement",
+      "conforms": false,
+      "violations": 1
+    },
+    {
+      "id": "missing_source_regex",
+      "conforms": false,
+      "violations": 1
+    }
+  ],
+  "expected_outcomes": 5
+}

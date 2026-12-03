@@ -1,10 +1,25 @@
 {
-  "release_target": "v1.0",
-  "status": "Validated replacement candidate; archive tag unchanged",
-  "scientific_snapshot": "v30",
+  "release": "v1.0",
+  "representation": "standards-based evidence-aware application profile",
   "public_projection_triples": 40466,
   "public_projection_sha256": "94e9a11865204eae3ee5adf348033bd36242ec603b6027dcf86939c9958a682a",
   "reduced_projection_triples": 3722,
   "reduced_projection_sha256": "db25826e9b24e33951c1a8cbb0b4b49b74595c3f650d2eaaf817729d5fb855ca",
-  "restricted_integral_triples": 214649
+  "tasks_sha256": "7406d1a64300f0215191b57be8527c27321c051906ebf650e0d0dd6d29e23363",
+  "reference_answers_sha256": "a60d53d59f45d9b1639555f05ae01a5c0e67383c1de4716300465c0189b1c665",
+  "public_shapes_sha256": "5bf97a6fab20f2fd6741b7ab4dc17db45ace9e0e22ece96b64cd176861ec7a31",
+  "restricted_integral_triples": 214649,
+  "restricted_integral_sha256": "f4a87d6f46623e9c05d069ba6838c69ad57d36ca44e54dc1e812a469074320fe",
+  "qualified_matches": 26,
+  "reduced_supported_matches": 8,
+  "reduced_unsupported_tasks": 18,
+  "public_shacl_expected_outcomes": 5,
+  "integral_global_native_checks": 153,
+  "integral_paired_targeted_mutation_cases": 12,
+  "archive_status": "Current v1.0 materials on main; replacement of the GitHub release tag and Zenodo deposit requires maintainer action. Do not cite the superseded deposit for these bytes.",
+  "licensing": {
+    "code_queries_shapes": "MIT",
+    "original_data_documentation_contributions": "CC-BY-NC-4.0",
+    "third_party_material": "Original source terms; see LICENSE.md"
+  }
 }

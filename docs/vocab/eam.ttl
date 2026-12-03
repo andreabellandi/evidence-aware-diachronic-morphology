@@ -1,5 +1,0 @@
-# Superseded mapping proposal.
-# No domain properties or classes are declared in the standards-only revision.
-@prefix dct: <http://purl.org/dc/terms/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://andreabellandi.github.io/evidence-aware-diachronic-morphology/vocab/eam.ttl> dct:isReplacedBy <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/vocab/codes.ttl> ; rdfs:comment "Superseded; use the standards-only graph and codebook. No new domain classes or predicates."@en .
