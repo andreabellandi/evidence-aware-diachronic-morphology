@@ -7,6 +7,7 @@ authors:
     given-names: Andrea
     affiliation: 'Institute for Computational Linguistics "A. Zampolli", National Research Council (CNR), Pisa, Italy'
 version: "1.0"
+doi: "10.5281/zenodo.24777698"
 repository-code: "https://github.com/andreabellandi/evidence-aware-diachronic-morphology"
 url: "https://github.com/andreabellandi/evidence-aware-diachronic-morphology"
 abstract: "Derived documentary evidence, standards-based RDF graphs, 26 native SPARQL queries, public SHACL constraints, reproducibility scripts and aggregate validation results. No project-defined domain classes or predicates. The complete integrated graph is restricted."

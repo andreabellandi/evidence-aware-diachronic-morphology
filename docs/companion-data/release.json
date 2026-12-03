@@ -16,10 +16,14 @@
   "public_shacl_expected_outcomes": 5,
   "integral_global_native_checks": 153,
   "integral_paired_targeted_mutation_cases": 12,
-  "archive_status": "Current v1.0 materials on main; replacement of the GitHub release tag and Zenodo deposit requires maintainer action. Do not cite the superseded deposit for these bytes.",
+  "archive_status": "DOI reserved for this exact v1.0 package before deposit publication; consult the DOI landing page for publication status. The v1.0 GitHub tag must identify the same frozen commit as the deposited archive.",
   "licensing": {
     "code_queries_shapes": "MIT",
     "original_data_documentation_contributions": "CC-BY-NC-4.0",
     "third_party_material": "Original source terms; see LICENSE.md"
-  }
+  },
+  "zenodo_doi": "10.5281/zenodo.24777698",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.24777698",
+  "validation_run_url": "https://github.com/andreabellandi/evidence-aware-diachronic-morphology/actions/runs/47080037527",
+  "validation_commit": "8c55b010c05498ea4574276090cb80b8aaaceec0"
 }

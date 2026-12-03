@@ -57,6 +57,6 @@ The mapping and website graph/query copies have the same bytes as the canonical 
 
 ## Citation, access and licensing
 
-[CITATION.cff](CITATION.cff) describes the current v1.0 materials. The archival GitHub release tag and Zenodo record still require replacement by the maintainer; the old DOI must not identify the new bytes. See [archival status](docs/RELEASE.md).
+**Dataset v1.0:** Bellandi, A. (2026). *Evidence-aware Diachronic Morphology: Research Materials*. Zenodo. [DOI 10.5281/zenodo.24777698](https://doi.org/10.5281/zenodo.24777698). The DOI was reserved for this package before publication; consult its landing page for publication status. See [CITATION.cff](CITATION.cff) and [archival instructions](docs/RELEASE.md). The [public validation and Chromium regression run](https://github.com/andreabellandi/evidence-aware-diachronic-morphology/actions/runs/47080037527) passed on the scientific inputs, which are unchanged by this citation update.
 
 Original code, queries and shapes are MIT licensed; original contributions to data, results and documentation are CC BY-NC 4.0, subject to third-party source rights. See [license](LICENSE.md) and [data provenance](docs/DATA.md). The complete graph, original corpus texts, restricted source contexts and internal review notes are not redistributed.
