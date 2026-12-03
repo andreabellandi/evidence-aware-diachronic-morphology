@@ -1,0 +1,522 @@
+{
+  "Q01": {
+    "expected": [
+      [
+        "57"
+      ]
+    ]
+  },
+  "Q02": {
+    "expected": [
+      [
+        "53"
+      ]
+    ]
+  },
+  "Q03": {
+    "expected": [
+      [
+        "costruzione"
+      ],
+      [
+        "movimento"
+      ],
+      [
+        "mozione"
+      ],
+      [
+        "produzione"
+      ]
+    ]
+  },
+  "Q04": {
+    "expected": [
+      [
+        "ordinamento",
+        "https://example.org/ontolex-morph-pilot#R_MENTO"
+      ],
+      [
+        "ordinazione",
+        "https://example.org/ontolex-morph-pilot#R_ZIONE"
+      ]
+    ]
+  },
+  "Q05": {
+    "expected": [
+      [
+        "7857"
+      ]
+    ]
+  },
+  "Q06": {
+    "expected": [
+      [
+        "De Mauro",
+        "https://dizionario.internazionale.it/parola/ordinamento"
+      ],
+      [
+        "Treccani",
+        "https://www.treccani.it/vocabolario/ordinamento/"
+      ]
+    ]
+  },
+  "Q07": {
+    "expected": [
+      [
+        "informazione",
+        "De Mauro",
+        "EXTERNAL",
+        "https://dizionario.internazionale.it/parola/informazione"
+      ],
+      [
+        "informazione",
+        "Treccani",
+        "ITALIAN",
+        "https://www.treccani.it/vocabolario/informazione/"
+      ],
+      [
+        "liberamento",
+        "De Mauro",
+        "EXTERNAL",
+        "https://dizionario.internazionale.it/parola/liberamento"
+      ],
+      [
+        "liberamento",
+        "Treccani",
+        "ITALIAN",
+        "https://www.treccani.it/vocabolario/liberamento/"
+      ],
+      [
+        "ordinamento",
+        "De Mauro",
+        "EXTERNAL",
+        "https://dizionario.internazionale.it/parola/ordinamento"
+      ],
+      [
+        "ordinamento",
+        "Treccani",
+        "ITALIAN",
+        "https://www.treccani.it/vocabolario/ordinamento/"
+      ],
+      [
+        "produzione",
+        "De Mauro",
+        "EXTERNAL",
+        "https://dizionario.internazionale.it/parola/produzione"
+      ],
+      [
+        "produzione",
+        "Treccani",
+        "ITALIAN",
+        "https://www.treccani.it/vocabolario/produzione/"
+      ]
+    ]
+  },
+  "Q08": {
+    "expected": [
+      [
+        "amministrazione"
+      ],
+      [
+        "approvazione"
+      ],
+      [
+        "comunicazione"
+      ],
+      [
+        "confermazione"
+      ],
+      [
+        "conservazione"
+      ],
+      [
+        "coordinazione"
+      ],
+      [
+        "creazione"
+      ],
+      [
+        "educazione"
+      ],
+      [
+        "elaborazione"
+      ],
+      [
+        "formazione"
+      ],
+      [
+        "indicazione"
+      ],
+      [
+        "informazione"
+      ],
+      [
+        "installazione"
+      ],
+      [
+        "integrazione"
+      ],
+      [
+        "investigazione"
+      ],
+      [
+        "liberamento"
+      ],
+      [
+        "liberazione"
+      ],
+      [
+        "modificazione"
+      ],
+      [
+        "navigazione"
+      ],
+      [
+        "negoziazione"
+      ],
+      [
+        "occupazione"
+      ],
+      [
+        "ordinamento"
+      ],
+      [
+        "ordinazione"
+      ],
+      [
+        "preparazione"
+      ],
+      [
+        "rappresentazione"
+      ],
+      [
+        "separazione"
+      ],
+      [
+        "stipulazione"
+      ],
+      [
+        "trasformazione"
+      ],
+      [
+        "trattazione"
+      ]
+    ]
+  },
+  "Q09": {
+    "expected": [
+      [
+        "installamento"
+      ],
+      [
+        "rappresentamento"
+      ]
+    ]
+  },
+  "Q10": {
+    "expected": [
+      [
+        "De Mauro",
+        "treatment",
+        "English",
+        "sense 5",
+        "https://dizionario.internazionale.it/parola/trattamento"
+      ]
+    ]
+  },
+  "Q11": {
+    "expected": [
+      [
+        "De Mauro",
+        "organisation",
+        "French",
+        "senses 1a and 2",
+        "https://dizionario.internazionale.it/parola/organizzazione"
+      ]
+    ]
+  },
+  "Q12": {
+    "expected": [
+      [
+        "De Mauro",
+        "COMPARANDUM_ONLY",
+        "entry (supine)",
+        "productum",
+        "https://dizionario.internazionale.it/parola/produzione"
+      ],
+      [
+        "De Mauro",
+        "COMPARANDUM_ONLY",
+        "sense 4",
+        "production",
+        "https://dizionario.internazionale.it/parola/produzione"
+      ],
+      [
+        "De Mauro",
+        "EXTERNAL_ETYM",
+        "entry",
+        "productio",
+        "https://dizionario.internazionale.it/parola/produzione"
+      ],
+      [
+        "Treccani",
+        "ITALIAN_DERIVATION",
+        "entry",
+        "",
+        "https://www.treccani.it/vocabolario/produzione/"
+      ]
+    ]
+  },
+  "Q13": {
+    "expected": [
+      [
+        "238"
+      ]
+    ]
+  },
+  "Q14": {
+    "expected": [
+      [
+        "191"
+      ]
+    ]
+  },
+  "Q15": {
+    "expected": [
+      [
+        "EXCLUDE_1999_ATTESTED_WORDING",
+        "5"
+      ],
+      [
+        "EXCLUDE_2001_ATTESTED_WORDING",
+        "18"
+      ],
+      [
+        "EXCLUDE_2014_VERSION",
+        "24"
+      ]
+    ]
+  },
+  "Q16": {
+    "expected": [
+      [
+        "ESP3_GAL_LINF00",
+        "259",
+        "III",
+        "OTHER_TEXT_NOT_VERSION_AUDITED"
+      ],
+      [
+        "GIU5_COSTITUZ00",
+        "54649",
+        "V",
+        "EXCLUDE_2001_ATTESTED_WORDING"
+      ],
+      [
+        "GIU5_COSTITUZ00",
+        "59532",
+        "V",
+        "EXCLUDE_2014_VERSION"
+      ]
+    ]
+  },
+  "Q17": {
+    "expected": [
+      [
+        "ordinamento",
+        "10",
+        "3080"
+      ],
+      [
+        "ordinamento",
+        "11",
+        "3906"
+      ],
+      [
+        "ordinamento",
+        "8",
+        "2713"
+      ],
+      [
+        "organizzazione",
+        "11",
+        "3994"
+      ]
+    ]
+  },
+  "Q18": {
+    "expected": [
+      [
+        "101"
+      ]
+    ]
+  },
+  "Q19": {
+    "expected": [
+      [
+        "AMBIGUOUS",
+        "39"
+      ],
+      [
+        "UNIQUE_BILATERAL",
+        "277"
+      ],
+      [
+        "UNIQUE_WEAK",
+        "21"
+      ]
+    ]
+  },
+  "Q20": {
+    "expected": [
+      [
+        "AMBIGUOUS",
+        "26"
+      ],
+      [
+        "UNIQUE_BILATERAL",
+        "13"
+      ]
+    ]
+  },
+  "Q21": {
+    "expected": [
+      [
+        "data_mento.csv",
+        "9836",
+        "ordinamento",
+        "ABSTAIN_WEAK_OR_UNLINKED"
+      ],
+      [
+        "data_mento.csv",
+        "9839",
+        "ordinamento",
+        "ABSTAIN_WEAK_OR_UNLINKED"
+      ],
+      [
+        "data_mento.csv",
+        "9844",
+        "coordinamento",
+        "NO_EXCLUSION_FOUND_NOT_VALIDATED"
+      ],
+      [
+        "data_mento.csv",
+        "9849",
+        "ordinamento",
+        "ABSTAIN_WEAK_OR_UNLINKED"
+      ],
+      [
+        "data_mento.csv",
+        "9852",
+        "ordinamento",
+        "MIXED_TOP_CANDIDATES"
+      ],
+      [
+        "data_mento.csv",
+        "9874",
+        "regolamento",
+        "NO_EXCLUSION_FOUND_NOT_VALIDATED"
+      ],
+      [
+        "data_zione.csv",
+        "23772",
+        "amministrazione",
+        "MIXED_TOP_CANDIDATES"
+      ],
+      [
+        "data_zione.csv",
+        "23818",
+        "amministrazione",
+        "MIXED_TOP_CANDIDATES"
+      ],
+      [
+        "data_zione.csv",
+        "23889",
+        "mozione",
+        "NO_EXCLUSION_FOUND_NOT_VALIDATED"
+      ]
+    ]
+  },
+  "Q22": {
+    "expected": [
+      [
+        "ABSTAIN_WEAK_OR_UNLINKED",
+        "24"
+      ],
+      [
+        "MIXED_TOP_CANDIDATES",
+        "10"
+      ]
+    ]
+  },
+  "Q23": {
+    "expected": [
+      [
+        "54649",
+        "AMBIGUOUS",
+        "ALL_TOP_CANDIDATES_EXCLUDED"
+      ],
+      [
+        "59532",
+        "AMBIGUOUS",
+        "ALL_TOP_CANDIDATES_EXCLUDED"
+      ]
+    ]
+  },
+  "Q24": {
+    "expected": [
+      [
+        "navigazione",
+        "data_zione.csv",
+        "2275",
+        "a11c8cec22b768d77e1b2c10a36c94c45f2fa561f06f993f0670940760ab34a6",
+        "6b5906ca805a6b6ea93b3df0ff3c471295a13346037fedbf6c4219f1450ead00",
+        "ESP3_GAL_LINF00",
+        "93c40d9a7b9e7f9fa09fd262a8537684583de4e72c166f342ec80818f7607c2e",
+        "259",
+        "27a1405382b242cce2a9abf0a18fa91872ecda2146eb611492bdb9744352c9c5"
+      ]
+    ]
+  },
+  "Q25": {
+    "expected": [
+      [
+        "integrazione",
+        "SENSE_INFLUENCE",
+        "sense 3",
+        "integration",
+        "English",
+        "https://www.treccani.it/vocabolario/integrazione/"
+      ],
+      [
+        "mozione",
+        "SENSE_CALQUE",
+        "sense 2",
+        "motion",
+        "English",
+        "https://www.treccani.it/vocabolario/mozione/"
+      ],
+      [
+        "trattamento",
+        "SENSE_CALQUE",
+        "sense 3",
+        "treatment",
+        "English",
+        "https://www.treccani.it/vocabolario/trattamento/"
+      ]
+    ]
+  },
+  "Q26": {
+    "expected": [
+      [
+        "data_zione.csv",
+        "44233",
+        "classificazione",
+        "84637",
+        "IV",
+        "MODERN_EDITORIAL_ANNOTATION",
+        "EXCLUDE_AS_ITALIAN_HISTORICAL_WITNESS_PERIOD_IV",
+        "https://www.andreabellelli.it/html/bichat1f.htm"
+      ]
+    ]
+  }
+}

@@ -1,5 +1,29 @@
-PREFIX v: <https://example.org/ontolex-morph-pilot/v27/>
-PREFIX e: <https://example.org/ontolex-morph-pilot/v25/>
-PREFIX a: <https://example.org/ontolex-morph-pilot/v26/>
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dct: <http://purl.org/dc/terms/>
-SELECT ?lemma ?rule WHERE {?a a v:ObservedTargetAudit; v:targetLemma ?lemma; v:matchesRule ?rule. FILTER(?lemma IN ("ordinamento","ordinazione"))}
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX morph: <http://www.w3.org/ns/lemon/morph#>
+PREFIX frac: <http://www.w3.org/ns/lemon/frac#>
+PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?lemma ?rule WHERE {
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
+  ?a dct:subject ?_p6 .
+  ?_p6 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
+  ?_p6 rdf:value ?lemma .
+  ?a prov:wasGeneratedBy ?_p7 .
+  ?_p7 prov:qualifiedUsage ?_p8 .
+  ?_p8 prov:hadRole <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/role/MatchedDerivationRule> .
+  ?_p8 prov:entity ?rule .
+  FILTER (?lemma IN ("ordinamento", "ordinazione"))
+}

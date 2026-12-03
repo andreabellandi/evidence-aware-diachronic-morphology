@@ -6,7 +6,7 @@ The framework uses OntoLex-Morph and related vocabularies to keep formal word ge
 
 ## Interactive research companion
 
-The [browser-based research companion](https://andreabellandi.github.io/evidence-aware-diachronic-morphology/) provides an RDF resource explorer, an editable SPARQL workbench, live replay of the 26 competency questions, and a guided constraint experiment. It uses immutable v1.0 public data and archived reference values; it does not expose the restricted integrated graph or re-run its full SHACL validation. [Website documentation and activation instructions](docs/COMPANION.md).
+The [browser-based research companion](https://andreabellandi.github.io/evidence-aware-diachronic-morphology/) provides an RDF resource explorer, an editable SPARQL workbench, live replay of the 26 competency questions, and a guided constraint experiment. The main-branch companion uses the validated standards-based public candidate and archived reference values; it does not expose the restricted integrated graph or re-run its full validation. [Website documentation and activation instructions](docs/COMPANION.md).
 
 ## Reproduce the results
 
@@ -55,4 +55,4 @@ Scientific snapshot: **v30**. Public package: **v1.0**. See [release metadata](r
 
 ## Standards-based migration (validated candidate)
 
-The native candidate has passed independent SPARQL replay (26/26 qualified, eight supported reduced tasks) and five public SHACL tests. The restricted integrated candidate has passed 153 global SPARQL integrity checks and 12 paired targeted pySHACL mutation tests. See [validation scope and results](mapping/native/VALIDATION.md) and [aggregate report](validation/standards-validation-summary.json). The existing release and browser companion have not yet been switched to this candidate. No new dataset release is assigned.
+The native candidate has passed independent SPARQL replay (26/26 qualified, eight supported reduced tasks) and five public SHACL tests. The restricted integrated candidate has passed 153 global SPARQL integrity checks and 12 paired targeted pySHACL mutation tests. See [validation scope and results](mapping/native/VALIDATION.md) and [aggregate report](validation/standards-validation-summary.json). The main-branch browser companion now uses the native public candidate; its network-enabled WebAssembly runtime smoke test is pending. The archival v1.0 tag has not yet been switched. No new dataset release is assigned.
