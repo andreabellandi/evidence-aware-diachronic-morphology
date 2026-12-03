@@ -25,7 +25,8 @@ jobs:
           path: results/generated/
           if-no-files-found: warn
   companion:
-    runs-on: ubuntu-latest
+    # Playwright 1.51.1 supports Noble (24.04), not Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
