@@ -17,12 +17,12 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?source ?role ?scope ?related ?url WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p50 .
-  ?_p50 dct:type code:record\/Candidate .
+  ?_p50 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p50 rdf:value "produzione" .
   ?a dct:hasPart ?_p51 .
-  ?_p51 dct:type code:record\/SourceReportCollection .
+  ?_p51 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p51 prov:hadMember ?r .
   ?r dct:source ?_p52 .
   ?_p52 dct:isPartOf ?_p53 .
@@ -30,15 +30,15 @@ SELECT ?source ?role ?scope ?related ?url WHERE {
   ?_p54 oa:hasTarget ?r .
   ?_p54 a oa:Annotation .
   ?_p54 oa:hasBody ?_p55 .
-  ?_p55 skos:inScheme code:scheme\/ReportRole .
+  ?_p55 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportRole> .
   ?_p55 skos:notation ?role .
   ?r dct:hasPart ?_p56 .
-  ?_p56 dct:type code:field\/ReportedScope .
+  ?_p56 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/ReportedScope> .
   ?_p56 rdf:value ?scope .
   ?r dct:source ?url .
   OPTIONAL {
   ?r dct:hasPart ?_p57 .
-  ?_p57 dct:type code:record\/ReportedExpression .
+  ?_p57 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
   ?_p57 rdf:value ?related .
   }
 }

@@ -17,8 +17,8 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT (SUM(?rows) AS ?n) WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:hasPart ?_p9 .
-  ?_p9 dct:type code:field\/ExportRowCount .
+  ?_p9 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/ExportRowCount> .
   ?_p9 rdf:value ?rows .
 }

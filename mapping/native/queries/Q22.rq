@@ -17,11 +17,11 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?verdict (COUNT(?a) AS ?n) WHERE {
-  ?a dct:type code:record\/ConcordanceAlignment .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceAlignment> .
   ?_p98 oa:hasTarget ?a .
   ?_p98 a oa:Annotation .
   ?_p98 oa:hasBody ?_p99 .
-  ?_p99 skos:inScheme code:scheme\/AdmissibilityVerdict .
+  ?_p99 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AdmissibilityVerdict> .
   ?_p99 skos:notation ?verdict .
   FILTER (?verdict IN ("ABSTAIN_WEAK_OR_UNLINKED", "MIXED_TOP_CANDIDATES"))
 }

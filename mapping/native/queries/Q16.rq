@@ -17,14 +17,14 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?doc ?offset ?period ?status WHERE {
-  ?s dct:type code:record\/PhysicalSurfaceMatch .
+  ?s dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/PhysicalSurfaceMatch> .
   ?s dct:hasPart ?_p70 .
-  ?_p70 dct:type code:field\/RawSourceOffset .
+  ?_p70 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/RawSourceOffset> .
   ?_p70 rdf:value ?offset .
   ?_p71 oa:hasTarget ?s .
   ?_p71 a oa:Annotation .
   ?_p71 oa:hasBody ?_p72 .
-  ?_p72 skos:inScheme code:scheme\/TemporalStatus .
+  ?_p72 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/TemporalStatus> .
   ?_p72 skos:notation ?status .
   ?s oa:hasSource ?d .
   ?s dct:subject ?_p73 .
@@ -33,6 +33,6 @@ SELECT ?doc ?offset ?period ?status WHERE {
   ?_p74 oa:hasTarget ?d .
   ?_p74 a oa:Annotation .
   ?_p74 oa:hasBody ?_p75 .
-  ?_p75 skos:inScheme code:scheme\/CataloguePeriod .
+  ?_p75 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/CataloguePeriod> .
   ?_p75 skos:notation ?period .
 }

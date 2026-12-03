@@ -17,10 +17,10 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT (COUNT(DISTINCT ?a) AS ?n) WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?_p1 oa:hasTarget ?a .
   ?_p1 a oa:Annotation .
-  ?_p1 dct:type code:assessment\/FormalRuleMatch .
+  ?_p1 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/assessment/FormalRuleMatch> .
   ?_p1 oa:hasBody ?_p2 .
   ?_p2 rdf:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 }

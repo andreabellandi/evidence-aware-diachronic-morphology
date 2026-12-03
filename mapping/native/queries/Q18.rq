@@ -17,12 +17,12 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT (COUNT(?s) AS ?n) WHERE {
-  ?s dct:type code:record\/PhysicalSurfaceMatch .
+  ?s dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/PhysicalSurfaceMatch> .
   ?s oa:hasSource ?d .
   ?_p81 oa:hasTarget ?d .
   ?_p81 a oa:Annotation .
   ?_p81 oa:hasBody ?_p82 .
-  ?_p82 skos:inScheme code:scheme\/CataloguePeriod .
+  ?_p82 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/CataloguePeriod> .
   ?_p82 skos:notation "V" .
   ?d dct:identifier ?doc .
   FILTER (?doc != "GIU5_COSTITUZ00")

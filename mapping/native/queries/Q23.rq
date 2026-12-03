@@ -17,28 +17,28 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?offset ?status ?verdict WHERE {
-  ?a dct:type code:record\/ConcordanceAlignment .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceAlignment> .
   ?a prov:wasDerivedFrom ?_p100 .
-  ?_p100 dct:type code:record\/ConcordanceExportRow .
+  ?_p100 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
   ?_p100 dct:isPartOf ?_p101 .
   ?_p101 dct:identifier "data_zione.csv" .
   ?a prov:wasDerivedFrom ?_p102 .
-  ?_p102 dct:type code:record\/ConcordanceExportRow .
+  ?_p102 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
   ?_p102 dct:identifier "23781"^^<http://www.w3.org/2001/XMLSchema#integer> .
   ?_p103 oa:hasTarget ?a .
   ?_p103 a oa:Annotation .
   ?_p103 oa:hasBody ?_p104 .
-  ?_p104 skos:inScheme code:scheme\/AlignmentStatus .
+  ?_p104 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AlignmentStatus> .
   ?_p104 skos:notation ?status .
   ?_p105 oa:hasTarget ?a .
   ?_p105 a oa:Annotation .
   ?_p105 oa:hasBody ?_p106 .
-  ?_p106 skos:inScheme code:scheme\/AdmissibilityVerdict .
+  ?_p106 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AdmissibilityVerdict> .
   ?_p106 skos:notation ?verdict .
   ?a dct:hasPart ?_p107 .
-  ?_p107 dct:type code:record\/RetainedPositions .
+  ?_p107 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/RetainedPositions> .
   ?_p107 prov:hadMember ?s .
   ?s dct:hasPart ?_p108 .
-  ?_p108 dct:type code:field\/RawSourceOffset .
+  ?_p108 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/RawSourceOffset> .
   ?_p108 rdf:value ?offset .
 }

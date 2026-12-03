@@ -17,17 +17,17 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?lemma ?source ?origin ?url WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p14 .
-  ?_p14 dct:type code:record\/Candidate .
+  ?_p14 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p14 rdf:value ?lemma .
   ?_p15 oa:hasTarget ?a .
   ?_p15 a oa:Annotation .
   ?_p15 oa:hasBody ?_p16 .
-  ?_p16 skos:inScheme code:scheme\/OriginReportProfile .
+  ?_p16 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/OriginReportProfile> .
   ?_p16 skos:notation "ALTERNATIVE_ORIGIN_CLASSES" .
   ?a dct:hasPart ?_p17 .
-  ?_p17 dct:type code:record\/SourceReportCollection .
+  ?_p17 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p17 prov:hadMember ?r .
   ?r dct:source ?_p18 .
   ?_p18 dct:isPartOf ?_p19 .
@@ -35,7 +35,7 @@ SELECT ?lemma ?source ?origin ?url WHERE {
   ?_p20 oa:hasTarget ?r .
   ?_p20 a oa:Annotation .
   ?_p20 oa:hasBody ?_p21 .
-  ?_p21 skos:inScheme code:scheme\/ReportedOrigin .
+  ?_p21 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportedOrigin> .
   ?_p21 skos:notation ?origin .
   ?r dct:source ?url .
 }

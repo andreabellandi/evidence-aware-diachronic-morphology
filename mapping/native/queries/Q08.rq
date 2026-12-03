@@ -17,21 +17,21 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT DISTINCT ?lemma WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?_p22 oa:hasTarget ?a .
   ?_p22 a oa:Annotation .
-  ?_p22 dct:type code:assessment\/FormalRuleMatch .
+  ?_p22 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/assessment/FormalRuleMatch> .
   ?_p22 oa:hasBody ?_p23 .
   ?_p23 rdf:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   ?a dct:subject ?_p24 .
-  ?_p24 dct:type code:record\/Candidate .
+  ?_p24 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p24 rdf:value ?lemma .
   ?a dct:hasPart ?_p25 .
-  ?_p25 dct:type code:record\/SourceReportCollection .
+  ?_p25 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p25 prov:hadMember ?r .
   ?_p26 oa:hasTarget ?r .
   ?_p26 a oa:Annotation .
   ?_p26 oa:hasBody ?_p27 .
-  ?_p27 skos:inScheme code:scheme\/ReportedOrigin .
+  ?_p27 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportedOrigin> .
   ?_p27 skos:notation "EXTERNAL" .
 }

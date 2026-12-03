@@ -1,0 +1,25 @@
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX code: <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/>
+SELECT DISTINCT ?this WHERE {
+ ?this dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/DocumentaryLayerAssessment> .
+ FILTER (
+ NOT EXISTS {
+  ?this dct:references ?a ; oa:hasTarget ?s ; dct:temporal ?period .
+  ?period dct:identifier ?p .
+  ?a dct:hasPart ?selection .
+  ?selection dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/UniqueBilateralSelection> ; prov:hadMember ?s .
+  ?s oa:hasSource ?source .
+  ?annotation a oa:Annotation ; oa:hasTarget ?source ; oa:hasBody ?body .
+  ?body skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/CataloguePeriod> ; skos:notation ?p .
+ } || NOT EXISTS {
+  ?this dct:temporal ?period2 .
+  ?period2 time:hasBeginning ?b ; time:hasEnd ?e .
+  ?b time:inXSDgYear ?start . ?e time:inXSDgYear ?end .
+  FILTER (xsd:integer(STR(?start)) <= xsd:integer(STR(?end)))
+ })
+}

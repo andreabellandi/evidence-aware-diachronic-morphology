@@ -17,22 +17,22 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?status (COUNT(?s) AS ?n) WHERE {
-  ?s dct:type code:record\/PhysicalSurfaceMatch .
+  ?s dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/PhysicalSurfaceMatch> .
   ?s oa:hasSource ?d .
   ?_p64 oa:hasTarget ?d .
   ?_p64 a oa:Annotation .
   ?_p64 oa:hasBody ?_p65 .
-  ?_p65 skos:inScheme code:scheme\/CataloguePeriod .
+  ?_p65 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/CataloguePeriod> .
   ?_p65 skos:notation "V" .
   ?_p66 oa:hasTarget ?s .
   ?_p66 a oa:Annotation .
-  ?_p66 dct:type code:assessment\/PeriodVExclusion .
+  ?_p66 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/assessment/PeriodVExclusion> .
   ?_p66 oa:hasBody ?_p67 .
   ?_p67 rdf:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   ?_p68 oa:hasTarget ?s .
   ?_p68 a oa:Annotation .
   ?_p68 oa:hasBody ?_p69 .
-  ?_p69 skos:inScheme code:scheme\/TemporalStatus .
+  ?_p69 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/TemporalStatus> .
   ?_p69 skos:notation ?status .
 }
 GROUP BY ?status

@@ -17,17 +17,17 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?lemma ?article ?offset WHERE {
-  ?s dct:type code:record\/PhysicalSurfaceMatch .
+  ?s dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/PhysicalSurfaceMatch> .
   ?_p76 oa:hasTarget ?s .
   ?_p76 a oa:Annotation .
   ?_p76 oa:hasBody ?_p77 .
-  ?_p77 skos:inScheme code:scheme\/TemporalStatus .
+  ?_p77 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/TemporalStatus> .
   ?_p77 skos:notation "REFERENCE_1947_WORDING" .
   ?s dct:isPartOf ?_p78 .
-  ?_p78 dct:type code:record\/Article .
+  ?_p78 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Article> .
   ?_p78 dct:identifier ?article .
   ?s dct:hasPart ?_p79 .
-  ?_p79 dct:type code:field\/RawSourceOffset .
+  ?_p79 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/RawSourceOffset> .
   ?_p79 rdf:value ?offset .
   ?s dct:subject ?_p80 .
   ?_p80 rdf:value ?lemma .

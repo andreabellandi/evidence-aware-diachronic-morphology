@@ -17,16 +17,16 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT (COUNT(?s) AS ?n) WHERE {
-  ?s dct:type code:record\/PhysicalSurfaceMatch .
+  ?s dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/PhysicalSurfaceMatch> .
   ?s oa:hasSource ?d .
   ?_p60 oa:hasTarget ?d .
   ?_p60 a oa:Annotation .
   ?_p60 oa:hasBody ?_p61 .
-  ?_p61 skos:inScheme code:scheme\/CataloguePeriod .
+  ?_p61 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/CataloguePeriod> .
   ?_p61 skos:notation "V" .
   ?_p62 oa:hasTarget ?s .
   ?_p62 a oa:Annotation .
-  ?_p62 dct:type code:assessment\/PeriodVExclusion .
+  ?_p62 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/assessment/PeriodVExclusion> .
   ?_p62 oa:hasBody ?_p63 .
   ?_p63 rdf:value "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 }

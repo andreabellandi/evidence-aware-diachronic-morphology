@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "scope": "Public projection regression and restricted integral structural validation; no restricted instance data or answer rows included.",
+  "versions": {
+    "python": "3.9.6",
+    "rdflib": "7.5.0",
+    "pyshacl": "0.31.0",
+    "pyoxigraph": "0.5.13"
+  },
+  "public": {
+    "qualified_triples": 40466,
+    "reduced_triples": 3722,
+    "qualified_matches": 26,
+    "reduced_supported_matches": 8,
+    "reduced_unsupported_tasks": 18,
+    "shacl_expected_met": 5,
+    "shacl_cases": 5
+  },
+  "integral": {
+    "candidate_triples": 214649,
+    "benchmark_matches": 26,
+    "benchmark_tasks": 26,
+    "global_native_constraints": 153,
+    "global_native_passed": 153,
+    "global_native_violations": 0,
+    "targeted_pyshacl_constraints": 11,
+    "targeted_pyshacl_baseline_cases": 12,
+    "targeted_pyshacl_baseline_passed": 12,
+    "negative_cases": 12,
+    "negative_native_passed": 12,
+    "negative_pyshacl_passed": 12,
+    "all_input_hashes_matched": true,
+    "verified_input_files": 20,
+    "candidate_sha256": "f4a87d6f46623e9c05d069ba6838c69ad57d36ca44e54dc1e812a469074320fe",
+    "corrected_constraint": {
+      "id": "C142",
+      "reason": "Require an aligned surface and matching catalogue period, independently require ordered interval boundaries; missing values no longer bypass validation.",
+      "original_query_sha256": "1da7d323f144e1dfdab5d198e3062a79788c00b35ff5ec72022fc7a73769dcb6",
+      "corrected_query_sha256": "1c1c0cfee488e5a22102807adb2270fe95097b9b599f1685276d1ac96ac0a758"
+    },
+    "full_global_pyshacl": false,
+    "native_checkpoint_reused": true
+  },
+  "limitations": [
+    "The integral SPARQL benchmark replays the same 26 public tasks; it is not a new independent historical gold standard.",
+    "Global integrity tests were executed as 153 SPARQL queries using PyOxigraph, including corrected C142.",
+    "pySHACL was applied to 12 paired clean/mutated focus-node cases covering 11 distinct constraints, not all constraints globally.",
+    "Structural source coverage is not a proof of general invertibility, philological validity or OWL 2 DL conformance.",
+    "The restricted graph, full reports, focus-node IRIs and answer rows are excluded from this summary."
+  ]
+}

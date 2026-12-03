@@ -17,13 +17,13 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?lemma ?rule WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p6 .
-  ?_p6 dct:type code:record\/Candidate .
+  ?_p6 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p6 rdf:value ?lemma .
   ?a prov:wasGeneratedBy ?_p7 .
   ?_p7 prov:qualifiedUsage ?_p8 .
-  ?_p8 prov:hadRole code:role\/MatchedDerivationRule .
+  ?_p8 prov:hadRole <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/role/MatchedDerivationRule> .
   ?_p8 prov:entity ?rule .
   FILTER (?lemma IN ("ordinamento", "ordinazione"))
 }

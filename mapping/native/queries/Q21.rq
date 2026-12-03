@@ -17,23 +17,23 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?file ?row ?lemma ?verdict WHERE {
-  ?a dct:type code:record\/ConcordanceAlignment .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceAlignment> .
   ?_p90 oa:hasTarget ?a .
   ?_p90 a oa:Annotation .
-  ?_p90 dct:type code:assessment\/ArchivedExclusion .
+  ?_p90 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/assessment/ArchivedExclusion> .
   ?_p90 oa:hasBody ?_p91 .
   ?_p91 rdf:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   ?a prov:wasDerivedFrom ?_p92 .
-  ?_p92 dct:type code:record\/ConcordanceExportRow .
+  ?_p92 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
   ?_p92 dct:isPartOf ?_p93 .
   ?_p93 dct:identifier ?file .
   ?a prov:wasDerivedFrom ?_p94 .
-  ?_p94 dct:type code:record\/ConcordanceExportRow .
+  ?_p94 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceExportRow> .
   ?_p94 dct:identifier ?row .
   ?_p95 oa:hasTarget ?a .
   ?_p95 a oa:Annotation .
   ?_p95 oa:hasBody ?_p96 .
-  ?_p96 skos:inScheme code:scheme\/AdmissibilityVerdict .
+  ?_p96 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AdmissibilityVerdict> .
   ?_p96 skos:notation ?verdict .
   ?a dct:subject ?_p97 .
   ?_p97 rdf:value ?lemma .

@@ -17,19 +17,19 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?status (COUNT(?a) AS ?n) WHERE {
-  ?a dct:type code:record\/ConcordanceAlignment .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceAlignment> .
   ?_p85 oa:hasTarget ?a .
   ?_p85 a oa:Annotation .
   ?_p85 oa:hasBody ?_p86 .
-  ?_p86 skos:inScheme code:scheme\/AdmissibilityVerdict .
+  ?_p86 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AdmissibilityVerdict> .
   ?_p86 skos:notation "ALL_TOP_CANDIDATES_EXCLUDED" .
   ?a dqv:hasQualityMeasurement ?_p87 .
-  ?_p87 dqv:isMeasurementOf code:metric\/StrongBilateralContext .
+  ?_p87 dqv:isMeasurementOf <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/metric/StrongBilateralContext> .
   ?_p87 dqv:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   ?_p88 oa:hasTarget ?a .
   ?_p88 a oa:Annotation .
   ?_p88 oa:hasBody ?_p89 .
-  ?_p89 skos:inScheme code:scheme\/AlignmentStatus .
+  ?_p89 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AlignmentStatus> .
   ?_p89 skos:notation ?status .
 }
 GROUP BY ?status

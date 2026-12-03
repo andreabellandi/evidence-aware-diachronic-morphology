@@ -17,12 +17,12 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT DISTINCT ?source ?url WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p10 .
-  ?_p10 dct:type code:record\/Candidate .
+  ?_p10 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p10 rdf:value "ordinamento" .
   ?a dct:hasPart ?_p11 .
-  ?_p11 dct:type code:record\/SourceReportCollection .
+  ?_p11 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p11 prov:hadMember ?r .
   ?r dct:source ?_p12 .
   ?_p12 dct:isPartOf ?_p13 .

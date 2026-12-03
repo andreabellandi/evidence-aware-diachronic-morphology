@@ -53,6 +53,6 @@ Use [CITATION.cff](CITATION.cff) to cite the research materials. Original code, 
 
 Scientific snapshot: **v30**. Public package: **v1.0**. See [release metadata](release.json) for graph fingerprints and [archive details](docs/RELEASE.md) for the versioned deposit.
 
-## Standards-only ontology migration (draft)
+## Standards-based migration (validated candidate)
 
-[Mapping and tested public-graph conversion](mapping/README.md): all 64 predicates are mapped without new domain classes or properties. The lossless round-trip test recovered all 10,690 original triples. This is a separate draft, not a replacement for the frozen v1.0 research release; native migrated SPARQL and SHACL evaluation are pending.
+The native candidate has passed independent SPARQL replay (26/26 qualified, eight supported reduced tasks) and five public SHACL tests. The restricted integrated candidate has passed 153 global SPARQL integrity checks and 12 paired targeted pySHACL mutation tests. See [validation scope and results](mapping/native/VALIDATION.md) and [aggregate report](validation/standards-validation-summary.json). The existing release and browser companion have not yet been switched to this candidate. No new dataset release is assigned.

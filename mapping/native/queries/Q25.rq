@@ -17,26 +17,26 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?lemma ?role ?scope ?related ?lang ?url WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p125 .
-  ?_p125 dct:type code:record\/Candidate .
+  ?_p125 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p125 rdf:value ?lemma .
   ?a dct:hasPart ?_p126 .
-  ?_p126 dct:type code:record\/SourceReportCollection .
+  ?_p126 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p126 prov:hadMember ?r .
   ?_p127 oa:hasTarget ?r .
   ?_p127 a oa:Annotation .
   ?_p127 oa:hasBody ?_p128 .
-  ?_p128 skos:inScheme code:scheme\/ReportRole .
+  ?_p128 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportRole> .
   ?_p128 skos:notation ?role .
   ?r dct:hasPart ?_p129 .
-  ?_p129 dct:type code:field\/ReportedScope .
+  ?_p129 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/ReportedScope> .
   ?_p129 rdf:value ?scope .
   ?r dct:hasPart ?_p130 .
-  ?_p130 dct:type code:record\/ReportedExpression .
+  ?_p130 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
   ?_p130 rdf:value ?related .
   ?r dct:hasPart ?_p131 .
-  ?_p131 dct:type code:record\/ReportedExpression .
+  ?_p131 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
   ?_p131 dc:language ?lang .
   ?r dct:source ?url .
   FILTER (?role IN ("SENSE_CALQUE", "SENSE_INFLUENCE"))

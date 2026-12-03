@@ -17,11 +17,11 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?status (COUNT(?a) AS ?n) WHERE {
-  ?a dct:type code:record\/ConcordanceAlignment .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ConcordanceAlignment> .
   ?_p83 oa:hasTarget ?a .
   ?_p83 a oa:Annotation .
   ?_p83 oa:hasBody ?_p84 .
-  ?_p84 skos:inScheme code:scheme\/AlignmentStatus .
+  ?_p84 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/AlignmentStatus> .
   ?_p84 skos:notation ?status .
 }
 GROUP BY ?status

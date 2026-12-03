@@ -17,29 +17,29 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT ?source ?related ?language ?scope ?url WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p41 .
-  ?_p41 dct:type code:record\/Candidate .
+  ?_p41 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p41 rdf:value "organizzazione" .
   ?a dct:hasPart ?_p42 .
-  ?_p42 dct:type code:record\/SourceReportCollection .
+  ?_p42 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p42 prov:hadMember ?r .
   ?_p43 oa:hasTarget ?r .
   ?_p43 a oa:Annotation .
   ?_p43 oa:hasBody ?_p44 .
-  ?_p44 skos:inScheme code:scheme\/ReportRole .
+  ?_p44 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportRole> .
   ?_p44 skos:notation "COMPARANDUM_ONLY" .
   ?r dct:source ?_p45 .
   ?_p45 dct:isPartOf ?_p46 .
   ?_p46 dct:title ?source .
   ?r dct:hasPart ?_p47 .
-  ?_p47 dct:type code:record\/ReportedExpression .
+  ?_p47 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
   ?_p47 rdf:value ?related .
   ?r dct:hasPart ?_p48 .
-  ?_p48 dct:type code:record\/ReportedExpression .
+  ?_p48 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ReportedExpression> .
   ?_p48 dc:language ?language .
   ?r dct:hasPart ?_p49 .
-  ?_p49 dct:type code:field\/ReportedScope .
+  ?_p49 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/field/ReportedScope> .
   ?_p49 rdf:value ?scope .
   ?r dct:source ?url .
 }

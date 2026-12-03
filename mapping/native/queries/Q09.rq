@@ -17,18 +17,18 @@ PREFIX ety: <http://lari-datasets.ilc.cnr.it/lemonEty#>
 PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
 PREFIX dqv: <http://www.w3.org/ns/dqv#>
 SELECT DISTINCT ?lemma WHERE {
-  ?a dct:type code:record\/ObservedTargetAudit .
+  ?a dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/ObservedTargetAudit> .
   ?a dct:subject ?_p28 .
-  ?_p28 dct:type code:record\/Candidate .
+  ?_p28 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/Candidate> .
   ?_p28 rdf:value ?lemma .
   FILTER NOT EXISTS {
   ?a dct:hasPart ?_p29 .
-  ?_p29 dct:type code:record\/SourceReportCollection .
+  ?_p29 dct:type <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/record/SourceReportCollection> .
   ?_p29 prov:hadMember ?r .
   ?_p30 oa:hasTarget ?r .
   ?_p30 a oa:Annotation .
   ?_p30 oa:hasBody ?_p31 .
-  ?_p31 skos:inScheme code:scheme\/ReportedOrigin .
+  ?_p31 skos:inScheme <https://andreabellandi.github.io/evidence-aware-diachronic-morphology/id/code/scheme/ReportedOrigin> .
   ?_p31 skos:notation ?origin .
   }
 }
